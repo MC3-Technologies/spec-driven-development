@@ -104,10 +104,10 @@ Offer auto-update, and leave it off unless they want it: `"autoUpdate": true` on
 Then make sure the settings file can be committed:
 
 ```bash
-git check-ignore -v .claude/settings.json
+git check-ignore .claude/settings.json
 ```
 
-No output is what you want. If a rule matches, un-ignore it:
+No output is what you want. If it prints the path, un-ignore it:
 
 ```gitignore
 .claude/*
