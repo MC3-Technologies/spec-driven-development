@@ -66,7 +66,7 @@ Create `CLAUDE.md` if it's missing. Otherwise add these sections and leave every
 ```markdown
 ## Spec-driven development
 
-Features are planned as GitHub issues and built from them with the `sdd` plugin. Project values are in `sdd.md`. If the `sdd:` skills aren't available, run `claude plugin install sdd --marketplace MC3-Technologies/spec-driven-development --scope project` (source: https://github.com/MC3-Technologies/spec-driven-development).
+Features are planned as GitHub issues and built from them with the `sdd` plugin. Project values are in `sdd.md`. If the `sdd:` skills aren't available, run `claude plugin install sdd --marketplace MC3-Technologies/spec-driven-development` once per machine, then `/reload-plugins` (source: https://github.com/MC3-Technologies/spec-driven-development).
 
 ## Verification Commands
 
@@ -97,7 +97,7 @@ claude plugin marketplace add MC3-Technologies/spec-driven-development --scope p
 claude plugin install sdd@spec-driven-development --scope project
 ```
 
-This records the plugin in `.claude/settings.json`, so it's declared for everyone who trusts the folder. Each teammate still installs it once in their own clone, with the one-line command in `CLAUDE.md` (Step 4), which also adds the marketplace. If the dev only wants it for themselves, skip this step.
+This records the plugin in `.claude/settings.json`, so it's declared for everyone who trusts the folder. Each teammate still installs it once on their own machine, with the one-line command in `CLAUDE.md` (Step 4). That covers every repo they have. If the dev only wants it for themselves, skip this step.
 
 Offer auto-update, and leave it off unless they want it: `"autoUpdate": true` on the `spec-driven-development` entry under `extraKnownMarketplaces` in that file. It means each push to the workflow reaches the team without anyone reviewing it first.
 

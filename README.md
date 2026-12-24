@@ -25,10 +25,10 @@ You need [Claude Code](https://code.claude.com), the [`gh` CLI](https://cli.gith
 | `CLAUDE.md` | Your typecheck, lint, build and test commands, and the git rules |
 | `.claude/settings.json` | The entry that declares the plugin for your team |
 
-Review and commit them. Teammates then run this once in their clone:
+Review and commit them. Teammates then run this once per machine. It covers every repo they have:
 
 ```
-claude plugin install sdd --marketplace MC3-Technologies/spec-driven-development --scope project
+claude plugin install sdd --marketplace MC3-Technologies/spec-driven-development
 ```
 
 ## Get updates
