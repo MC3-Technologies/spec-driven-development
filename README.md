@@ -52,7 +52,6 @@ Describe what you want, or name the skill.
 | "Let's implement #42" | `sdd:spec-implementation` | Branch, test-first build, checks, a list of what to look at, PR |
 | "Do a full review" | `sdd:full-review` | Spec, code and security reviews in parallel, merged into one table with steps to reproduce each finding |
 | "The spec is out of date" | `sdd:spec-revision` | Unbuilt specs are edited. Shipped specs are amended, never rewritten |
-| Any UI work | `sdd:frontend-design` | Your design system applied, then a short list of what needs a human eye |
 
 Two defaults to know about:
 

@@ -33,7 +33,7 @@ gh issue view <merged-issue-number> --repo <org>/<repo> --json title,body,url
 
 # The PR that shipped it, and the actual diff
 gh pr list --repo <org>/<repo> --search "<merged-issue-number>" --state merged --json number,title,mergedAt
-gh pr diff <pr-number> --repo <org>/<repo> -- . ':(exclude)package-lock.json' ':(exclude)*.lock'
+gh pr diff <pr-number> --repo <org>/<repo> --exclude '*package-lock.json' --exclude '*.lock'
 ```
 
 The merged PR's diff tells you exactly what code this spec produced. That's your starting set — the surfaces the amendment may disturb.

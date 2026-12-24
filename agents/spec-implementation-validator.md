@@ -69,8 +69,10 @@ Any local `claude/plans/**` spec files are historical. Do not check against them
 ## Get the diff
 
 ```bash
-gh pr diff <pr-number> --repo <org>/<repo> -- . ':(exclude)package-lock.json' ':(exclude)*.lock'
+git diff origin/<base-branch>...origin/<head-branch> -- . ':(exclude)*package-lock.json' ':(exclude)*.lock'
 ```
+
+The dispatcher has already fetched both branches. If either ref is missing, use `gh pr diff <pr-number> --repo <org>/<repo>` instead.
 
 ## Check process
 

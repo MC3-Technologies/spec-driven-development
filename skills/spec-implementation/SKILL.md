@@ -426,6 +426,7 @@ Rules:
 - Do not add features, fields, or logic beyond what the sub-issue describes
 - Do not make architectural decisions — if something in the spec is unclear or contradictory, stop and ask before writing code
 - Follow this project's established conventions (its service/API-layer pattern, its data-access approach, its notification/toast patterns, etc.)
+- For anything a user can see, follow **Design system** in `sdd.md`. If it says there isn't one, ask the dev before introducing new colours or styles
 - If a file you need to modify doesn't match what the spec describes, flag the discrepancy to the dev rather than improvising
 - On a learning-mode spec, do not improve the approved design while building it. Flag it and let the dev take it back to their reviewer (Step 2.5)
 

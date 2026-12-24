@@ -130,8 +130,8 @@
 <text class="t-learn" x="192" y="1148">Step 2.5 — the learning gate</text>
 <text class="cap" x="192" y="1166">design approved? · AI implementation after approval: permitted | not permitted</text>
 <rect class="k-ghost" x="36" y="1206" width="468" height="53" rx="9" stroke-dasharray="5 4"/>
-<text class="t-ghost mono" x="52" y="1229">sdd:frontend-design</text>
-<text class="cap" x="52" y="1247">loaded alongside for any UI-visible work</text>
+<text class="t-ghost" x="52" y="1229">UI work</text>
+<text class="cap" x="52" y="1247">follows the design system in sdd.md</text>
 <rect class="k-skill" x="536" y="1206" width="468" height="53" rx="9"/>
 <text class="t-skill" x="552" y="1229">Build the sub-issue — test-first</text>
 <text class="cap" x="552" y="1247">test-first by default · Claude judges where a test wouldn’t mean anything</text>

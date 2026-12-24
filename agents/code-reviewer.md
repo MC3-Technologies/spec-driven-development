@@ -28,9 +28,11 @@ Because you can't run anything, **every finding ships with a step-by-step repro 
 ## Get the diff
 
 ```bash
-gh pr diff <pr-number> --repo <org>/<repo> --name-only
-gh pr diff <pr-number> --repo <org>/<repo> -- . ':(exclude)package-lock.json' ':(exclude)*.lock'
+git diff origin/<base-branch>...origin/<head-branch> --name-only
+git diff origin/<base-branch>...origin/<head-branch> -- . ':(exclude)*package-lock.json' ':(exclude)*.lock'
 ```
+
+The dispatcher has already fetched both branches. If either ref is missing, use `gh pr diff <pr-number> --repo <org>/<repo>` instead.
 
 ## Review process
 

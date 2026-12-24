@@ -86,10 +86,11 @@ Find the open PR for the current branch:
 gh pr list --repo <org>/<repo> --head <current-branch> --json number,title,baseRefName,headRefName
 ```
 
-List the changed files:
+Fetch both branches, so the agents can diff them, and list the changed files:
 
 ```bash
-gh pr diff <pr-number> --repo <org>/<repo> --name-only
+git fetch origin <base-branch> <head-branch>
+git diff origin/<base-branch>...origin/<head-branch> --name-only
 ```
 
 Show the dev the changed-file list and the PR title before dispatching, so the scope is visible before any findings land.
