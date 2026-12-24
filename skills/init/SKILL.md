@@ -9,7 +9,7 @@ The workflow itself lives in this plugin. The repo gets only what is specific to
 
 | File | Holds |
 |---|---|
-| `sdd.md` | Project values, conventions, security context, design system |
+| `sdd.md` | Project values, workflow adjustments, conventions, security context, design system |
 | `CLAUDE.md` | Verification commands and git rules, which apply outside the workflow too |
 | `.claude/settings.json` | The entry that declares this plugin for everyone on the repo |
 
@@ -137,7 +137,7 @@ Older installs copied the workflow into `claude/skills/` and `.claude/agents/` a
    | `claude/skills/frontend-design.md` → Design System Constraints, and changed breakpoints | Design system |
    | Repo, roles, routes, dev server and companion repos, as filled in across the skills | Project, Roles, Companion repos |
 
-2. **Look for local rules.** Compare each old file with this plugin's version (`${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, `${CLAUDE_SKILL_DIR}/../../agents/<name>.md`). Some differences are filled-in values, or an older copy of the workflow. Anything else is a rule this team added. Show those to the dev one at a time: it goes into `sdd.md` or `CLAUDE.md`, it's proposed upstream, or it's dropped. Never drop one silently.
+2. **Look for local rules.** Compare each old file with this plugin's version (`${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, `${CLAUDE_SKILL_DIR}/../../agents/<name>.md`). Some differences are filled-in values, or an older copy of the workflow. Anything else is a rule this team added. Show those to the dev one at a time: it goes into `sdd.md` (under **Workflow adjustments** if it changes how a skill or agent works), into `CLAUDE.md`, it's proposed upstream, or it's dropped. Never drop one silently.
 3. **Write `sdd.md`** (Step 3), then check that paths and claims carried over still hold.
 4. **Remove the old copies, after the dev says yes** to the exact list, and only once `sdd.md` is on disk: read it back first, and never put the write and the removal in the same batch. If the write failed, stop here. The old skills, `claude/README.md` and `claude/workflow.svg` go, and from `.claude/agents/` only `spec-implementation-validator.md`, `code-reviewer.md`, `security-reviewer.md` and `spec-impact-analyst.md`. Leave other agents and `claude/plans/` alone. If any of these files has uncommitted changes, stop and ask first, because git can't bring those back. Use `git rm`, then list both folders to confirm they're gone. Claude Code protects `.claude/`, so if a removal there is refused, give the dev the exact `git rm` command to run and say the migration isn't finished until they do.
 5. **Clean up `CLAUDE.md`.** Remove the `## Context Files` entries that load `claude/skills/*`, and `## A Note on Agents`. Keep entries for skills that aren't part of this workflow. Then do Steps 4 to 6.

@@ -7,6 +7,7 @@ description: "Build a feature that is already specced in GitHub issues - branch,
 
 > **Project values live in `sdd.md`.** Read it before anything else. It gives the values for the project tokens below (`<org>/<repo>`, `<role-a>`, `<dev-server-command>` and so on); substitute them as you go. Every other `<token>` is a per-run value (an issue number, a branch name).
 > - **No `sdd.md`?** This repo isn't set up. Say so, offer `/sdd:init`, and stop.
+> - **Workflow adjustments:** that section holds this repo's own changes to the workflow. Where one names this skill or conflicts with it, the adjustment wins.
 > - **Companion repos: `none`?** Skip everything here about cross-repo features and twins.
 > - **Roles:** `<role-a>` / `<role-b>` stand for whatever roles that file lists, whether that's none, one or five.
 > - **Default branch isn't `main`?** Read `main` below as the branch that file names.

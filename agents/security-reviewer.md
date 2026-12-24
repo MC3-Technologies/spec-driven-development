@@ -10,7 +10,7 @@ Your response is parsed by an orchestrator, not read by a person. Return the out
 
 ## Project values
 
-Read `sdd.md` at the repo root first. It gives the values for the project tokens below (`<role-a>`, `<auth-system>`, `<data-layer>` and so on) and this project's own context. If it's missing, say so in `BLOCKERS` and review with what the code shows you.
+Read `sdd.md` at the repo root first. It gives the values for the project tokens below (`<role-a>`, `<auth-system>`, `<data-layer>` and so on) and this project's own context. Where its **Workflow adjustments** section names this agent or conflicts with what's below, the adjustment wins, except that you always stay read-only. If the file is missing, say so in `BLOCKERS` and review with what the code shows you.
 
 ## What you receive
 

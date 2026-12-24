@@ -21,7 +21,7 @@ You need [Claude Code](https://code.claude.com), the [`gh` CLI](https://cli.gith
 
 | File | Holds |
 |---|---|
-| `sdd.md` | Repo, stack, roles, conventions, security context, design system |
+| `sdd.md` | Repo, stack, roles, your changes to the workflow, conventions, security context, design system |
 | `CLAUDE.md` | Your typecheck, lint, build and test commands, and the git rules |
 | `.claude/settings.json` | The entry that declares the plugin for your team |
 

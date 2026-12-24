@@ -29,6 +29,12 @@ the workflow newly needs and never changes what's already here.
 <!-- <companion-repos>: other repos that features here often change too, as org/repo. For each: which side owns the
      contract (the API), and its usual local path. Write "none" if there are none. -->
 
+## Workflow adjustments
+
+<!-- Where this repo does the workflow differently: extra sub-issue sections, review categories,
+     severity rules, output blocks, release steps. One bullet or subsection each, starting with the
+     skill or agent it changes. These win over the plugin. Write "none" if there are none. -->
+
 ## Conventions
 
 <!-- For the code reviewer. Cite a real path per point: data-fetching pattern, service/API layer
