@@ -33,7 +33,9 @@ the workflow newly needs and never changes what's already here.
 
 <!-- Where this repo does the workflow differently: extra sub-issue sections, review categories,
      severity rules, output blocks, release steps. One bullet or subsection each, starting with the
-     skill or agent it changes. These win over the plugin. Write "none" if there are none. -->
+     skill or agent it changes. These win over the plugin. If one gets
+     long, put it in sdd/<skill or agent name>.md and link it here with "Read it in full before
+     starting". Write "none" if there are none. -->
 
 ## Conventions
 
