@@ -28,7 +28,7 @@ You need [Claude Code](https://code.claude.com), the [`gh` CLI](https://cli.gith
 Review and commit them. Teammates then run this once in their clone:
 
 ```
-claude plugin install sdd@spec-driven-development --scope project
+claude plugin install sdd --marketplace MC3-Technologies/spec-driven-development --scope project
 ```
 
 ## Get updates
