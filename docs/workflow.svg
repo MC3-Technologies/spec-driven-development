@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 2084" width="1040" height="2084" role="img" aria-label="Node flow diagram of the claude/ spec-driven workflow">
+<title>The SDD workflow</title>
+<style>
+  .bg{fill:#fbfaf9}
+  text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .ttl{font-size:27px;font-weight:700;fill:#15171c}
+  .sub{font-size:13px;fill:#5b6270}
+  .band{font-size:11.5px;font-weight:700;fill:#6b7280;letter-spacing:1.5px}
+  .note{font-size:11px;fill:#6f7681}
+  .leg{font-size:11px;fill:#6f7681}
+  .loop{font-size:9.5px;fill:#8a9099;text-anchor:middle}
+  .foot{font-size:11px;fill:#8a9099}
+  .cap{font-size:11px;fill:#5f6773}
+  .ar{text-anchor:end}
+  .ac{text-anchor:middle}
+  .rule{stroke:#e4e0da;stroke-width:1}
+  .e{stroke:#9aa1ab;stroke-width:1.6;fill:none}
+  .e-d{stroke-dasharray:5 4}
+  rect[class^="k-"]{stroke-width:1.4}
+  .k-skill{fill:#edf1fb;stroke:#3a5da8}   .t-skill{font-size:13.5px;font-weight:700;fill:#1b2b4a}
+  .k-agent{fill:#f4edfb;stroke:#7048b0}   .t-agent{font-size:13px;font-weight:700;fill:#2e1d4c}
+  .k-gh{fill:#e9f4ee;stroke:#2f7d55}      .t-gh{font-size:13px;font-weight:700;fill:#16321f}
+  .k-human{fill:#fdf2e2;stroke:#a86f22}   .t-human{font-size:13px;font-weight:700;fill:#432d0f}
+  .k-learn{fill:#e4f4f3;stroke:#1d7c78}   .t-learn{font-size:13.5px;font-weight:700;fill:#0f2f2d}
+  .k-ghost{fill:#f2f1ee;stroke:#b9b4ac}   .t-ghost{font-size:12.5px;font-weight:600;fill:#6b6f77}
+  .mh{fill:#9aa1ab}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#13151a}
+    .ttl{fill:#e9eaee} .sub{fill:#9aa2b0} .band{fill:#8e97a5} .note{fill:#8b93a1}
+    .leg{fill:#8b93a1} .foot{fill:#787f8c} .cap{fill:#98a0ad} .loop{fill:#777f8c}
+    .rule{stroke:#2a2f37} .e{stroke:#6d7683} .mh{fill:#6d7683}
+    .k-skill{fill:#182337;stroke:#6c93de}  .t-skill{fill:#d9e5f8}
+    .k-agent{fill:#211a32;stroke:#a385e5}  .t-agent{fill:#e5daf9}
+    .k-gh{fill:#15271d;stroke:#57b787}     .t-gh{fill:#d5efe0}
+    .k-human{fill:#2a2012;stroke:#d3a256}  .t-human{fill:#f4e5cc}
+    .k-learn{fill:#0f2625;stroke:#4fb8b3}  .t-learn{fill:#d2efec}
+    .k-ghost{fill:#1b1e23;stroke:#3d434c}  .t-ghost{fill:#8b93a1}
+  }
+</style>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="mh" d="M 0 1 L 9 5 L 0 9 z"/></marker>
+</defs>
+<rect class="bg" x="0" y="0" width="1040" height="2084"/>
+<text class="ttl" x="36" y="46">The SDD workflow</text>
+<text class="sub" x="36" y="68">Spec-driven development on GitHub issues. Skills orchestrate, four read-only agents analyse, GitHub is the only copy.</text>
+<text class="leg ar" x="1004" y="68">solid = flow &#183; dashed = loops back</text>
+<rect class="k-skill" x="36" y="89" width="15" height="11" rx="3"/>
+<text class="leg" x="57" y="98">skill (orchestrates, owns every edit)</text>
+<rect class="k-agent" x="288.35" y="89" width="15" height="11" rx="3"/>
+<text class="leg" x="309.35" y="98">agent (read-only, blank context)</text>
+<rect class="k-gh" x="512.95" y="89" width="15" height="11" rx="3"/>
+<text class="leg" x="533.95" y="98">GitHub artifact</text>
+<rect class="k-human" x="643.2" y="89" width="15" height="11" rx="3"/>
+<text class="leg" x="664.2" y="98">the dev / mentor decides</text>
+<rect class="k-learn" x="823.4000000000001" y="89" width="15" height="11" rx="3"/>
+<text class="leg" x="844.4000000000001" y="98">learning mode only</text>
+<line class="rule" x1="36" y1="136" x2="1004" y2="136"/>
+<line class="rule" x1="36" y1="342" x2="1004" y2="342"/>
+<line class="rule" x1="36" y1="633" x2="1004" y2="633"/>
+<line class="rule" x1="36" y1="1006" x2="1004" y2="1006"/>
+<line class="rule" x1="36" y1="1513" x2="1004" y2="1513"/>
+<line class="rule" x1="36" y1="1873" x2="1004" y2="1873"/>
+<line class="rule" x1="36" y1="2018" x2="1004" y2="2018"/>
+<text class="foot" x="36" y="2038">Skills own the workflow: every edit, every question to the dev, every triage. Agents own what gets checked and return a fixed contract — no Edit, no Write, nobody to ask.</text>
+<text class="foot" x="36" y="2054">One reason to reach for an agent: fresh context is an asset — a session can’t review what it remembers writing. Reading you are about to build on stays in the session that builds.</text>
+<line class="e" x1="520.0" y1="227" x2="520.0" y2="251" marker-end="url(#ah)"/>
+<path class="e" d="M 520.0 433 L 520.0 449.0 L 270.0 449.0 L 270.0 459" marker-end="url(#ah)"/>
+<path class="e" d="M 520.0 433 L 520.0 449.0 L 770.0 449.0 L 770.0 459" marker-end="url(#ah)"/>
+<path class="e" d="M 270.0 518 L 270.0 533.0 L 520.0 533.0 L 520.0 542" marker-end="url(#ah)"/>
+<path class="e" d="M 770.0 518 L 770.0 533.0 L 520.0 533.0 L 520.0 542" marker-end="url(#ah)"/>
+<path class="e" d="M 520.0 601 L 520.0 636 L 270.0 636 L 270.0 665" marker-end="url(#ah)"/>
+<path class="e" d="M 520.0 601 L 520.0 636 L 770.0 636 L 770.0 665" marker-end="url(#ah)"/>
+<line class="e" x1="770.0" y1="724" x2="770.0" y2="744" marker-end="url(#ah)"/>
+<line class="e" x1="770.0" y1="803" x2="770.0" y2="823" marker-end="url(#ah)"/>
+<path class="e" d="M 770.0 882 L 770.0 895 L 648.0 895 L 648.0 902" marker-end="url(#ah)"/>
+<path class="e" d="M 770.0 882 L 770.0 895 L 892.0 895 L 892.0 902" marker-end="url(#ah)"/>
+<path class="e e-d" d="M 536 930 L 516 930 L 516 697.5 L 542 697.5" marker-end="url(#ah)"/>
+<path class="e" d="M 270.0 724 L 270.0 884 L 520.0 884 L 520.0 1038" marker-end="url(#ah)"/>
+<path class="e" d="M 892.0 952 L 892.0 998 L 520.0 998 L 520.0 1038" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1097" x2="520.0" y2="1119" marker-end="url(#ah)"/>
+<path class="e" d="M 520.0 1178 L 520.0 1192 L 770.0 1192 L 770.0 1200" marker-end="url(#ah)"/>
+<line class="e" x1="770.0" y1="1259" x2="770.0" y2="1352" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1411" x2="520.0" y2="1431" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1481" x2="520.0" y2="1545" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1604" x2="520.0" y2="1626" marker-end="url(#ah)"/>
+<path class="e" d="M 192.0 1685 L 192.0 1697 L 520.0 1697 L 520.0 1703" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1685" x2="520.0" y2="1703" marker-end="url(#ah)"/>
+<path class="e" d="M 848.0 1685 L 848.0 1697 L 520.0 1697 L 520.0 1703" marker-end="url(#ah)"/>
+<line class="e" x1="520.0" y1="1762" x2="520.0" y2="1782" marker-end="url(#ah)"/>
+<line class="e" x1="504" y1="1937.5" x2="530" y2="1937.5" marker-end="url(#ah)"/>
+<rect class="k-skill" x="176" y="174" width="688" height="53" rx="9"/>
+<text class="t-skill mono" x="192" y="197">/sdd:init</text>
+<text class="cap" x="192" y="215">reads the project, writes the files your repo owns</text>
+<rect class="k-gh" x="276" y="257" width="488" height="53" rx="9"/>
+<text class="t-gh" x="292" y="280">CLAUDE.md  +  sdd.md</text>
+<text class="cap" x="292" y="298">all else stays in the plugin · /sdd:sync updates it</text>
+<rect class="k-human" x="304" y="380" width="432" height="53" rx="9"/>
+<text class="t-human" x="320" y="403">Which spec mode?</text>
+<text class="cap" x="320" y="421">asked once, defaults to implementation-ready</text>
+<rect class="k-skill" x="36" y="465" width="468" height="53" rx="9"/>
+<text class="t-skill mono" x="52" y="488">sdd:spec-planning</text>
+<text class="cap" x="52" y="506">IMPLEMENTATION-READY · the spec owns the requirements and the design</text>
+<rect class="k-learn" x="536" y="465" width="468" height="53" rx="9"/>
+<text class="t-learn mono" x="552" y="488">sdd:spec-planning-learning</text>
+<text class="cap" x="552" y="506">LEARNING · the spec owns the outcomes, the dev finds and designs the rest</text>
+<rect class="k-gh" x="176" y="548" width="688" height="53" rx="9"/>
+<text class="t-gh" x="192" y="571">GitHub issues — the single source of truth</text>
+<text class="cap" x="192" y="589">lean overview hub + sub-issues · Spec Mode marker · 64KB limit: split, never truncate</text>
+<rect class="k-ghost" x="36" y="671" width="468" height="53" rx="9" stroke-dasharray="5 4"/>
+<text class="t-ghost" x="52" y="694">Implementation-ready → straight to implement</text>
+<text class="cap" x="52" y="712">the design is already in the spec</text>
+<rect class="k-human" x="536" y="671" width="468" height="53" rx="9"/>
+<text class="t-human" x="552" y="694">Dev finds what the spec leaves out</text>
+<text class="cap" x="552" y="712">incomplete on purpose · no question list, no skill for this</text>
+<rect class="k-gh" x="536" y="750" width="468" height="53" rx="9"/>
+<text class="t-gh" x="552" y="773">## Design Proposal</text>
+<text class="cap" x="552" y="791">a comment on the issue · down to the code · programs pitch their sub-issues</text>
+<rect class="k-human" x="536" y="829" width="468" height="53" rx="9"/>
+<text class="t-human" x="552" y="852">Mentor reviews the proposal</text>
+<text class="cap" x="552" y="870">reject for a failed requirement or a missed gap, not for a different taste</text>
+<rect class="k-gh" x="536" y="908" width="224" height="44" rx="9"/>
+<text class="t-gh" x="552" y="935">## Design Changes Requested</text>
+<rect class="k-gh" x="780" y="908" width="224" height="44" rx="9"/>
+<text class="t-gh" x="796" y="935">## Design Approved</text>
+<rect class="k-skill" x="176" y="1044" width="688" height="53" rx="9"/>
+<text class="t-skill mono" x="192" y="1067">sdd:spec-implementation</text>
+<text class="cap" x="192" y="1085">reads the spec from GitHub · branches, builds, hands off</text>
+<rect class="k-learn" x="176" y="1125" width="688" height="53" rx="9"/>
+<text class="t-learn" x="192" y="1148">Step 2.5 — the learning gate</text>
+<text class="cap" x="192" y="1166">design approved? · AI implementation after approval: permitted | not permitted</text>
+<rect class="k-ghost" x="36" y="1206" width="468" height="53" rx="9" stroke-dasharray="5 4"/>
+<text class="t-ghost mono" x="52" y="1229">sdd:frontend-design</text>
+<text class="cap" x="52" y="1247">loaded alongside for any UI-visible work</text>
+<rect class="k-skill" x="536" y="1206" width="468" height="53" rx="9"/>
+<text class="t-skill" x="552" y="1229">Build the sub-issue — test-first</text>
+<text class="cap" x="552" y="1247">test-first by default · Claude judges where a test wouldn’t mean anything</text>
+<rect class="bg" x="32" y="1279" width="492.69" height="15"/>
+<text class="note" x="36" y="1290">Recon is inline — no scout agent: the paths and patterns are needed open, not summarised.</text>
+<rect class="bg" x="32" y="1295" width="514.48" height="15"/>
+<text class="note" x="36" y="1306">On a learning spec the approved design is the how; the requirements are what it must satisfy.</text>
+<rect class="k-human" x="176" y="1358" width="688" height="53" rx="9"/>
+<text class="t-human" x="192" y="1381">The dev validates in a running app</text>
+<text class="cap" x="192" y="1399">Claude verifies typecheck / lint / build / tests and traces every criterion · Playwright if dev okays · 3 fix rounds</text>
+<rect class="k-gh" x="276" y="1437" width="488" height="44" rx="9"/>
+<text class="t-gh" x="292" y="1464">PR → the feature branch, never main</text>
+<rect class="k-skill" x="176" y="1551" width="688" height="53" rx="9"/>
+<text class="t-skill mono" x="192" y="1574">sdd:full-review</text>
+<text class="cap" x="192" y="1592">the entry point for every review — full or single-dimension</text>
+<rect class="k-agent" x="36" y="1632" width="312" height="53" rx="9"/>
+<text class="t-agent mono" x="52" y="1655">spec-implementation-validator</text>
+<text class="cap" x="52" y="1673">every criterion, end to end</text>
+<rect class="k-agent" x="364" y="1632" width="312" height="53" rx="9"/>
+<text class="t-agent mono" x="380" y="1655">code-reviewer</text>
+<text class="cap" x="380" y="1673">behaviour · data · guards · scale</text>
+<rect class="k-agent" x="692" y="1632" width="312" height="53" rx="9"/>
+<text class="t-agent mono" x="708" y="1655">security-reviewer</text>
+<text class="cap" x="708" y="1673">uncapped by design</text>
+<rect class="k-human" x="176" y="1709" width="688" height="53" rx="9"/>
+<text class="t-human" x="192" y="1732">Triage → the dev verifies → fix</text>
+<text class="cap" x="192" y="1750">agent output is claims, not facts · security repro recipes are the dev’s to run · unverified stays unverified</text>
+<rect class="k-gh" x="276" y="1788" width="488" height="53" rx="9"/>
+<text class="t-gh" x="292" y="1811">Merge · issue closed · branch deleted</text>
+<text class="cap" x="292" y="1829">The dev merges · Claude only with an explicit grant</text>
+<rect class="k-skill" x="36" y="1911" width="468" height="53" rx="9"/>
+<text class="t-skill mono" x="52" y="1934">sdd:spec-revision</text>
+<text class="cap" x="52" y="1952">unmerged → edit in place · merged → amend, never rewrite</text>
+<rect class="k-agent" x="536" y="1911" width="468" height="53" rx="9"/>
+<text class="t-agent mono" x="552" y="1934">spec-impact-analyst</text>
+<text class="cap" x="552" y="1952">blast radius of amending shipped work — code and unbuilt-spec consumers</text>
+<rect class="bg" x="32" y="147" width="180.5" height="15"/>
+<text class="band" x="36" y="158">1 · SET UP ONCE, PER REPO</text>
+<rect class="bg" x="32" y="353" width="194.3" height="15"/>
+<text class="band" x="36" y="364">2 · PLAN — pick a spec mode</text>
+<rect class="bg" x="32" y="644" width="256.4" height="15"/>
+<text class="band" x="36" y="655">3 · DESIGN GATE — learning mode only</text>
+<rect class="bg" x="753.5" y="644" width="246.5" height="15"/>
+<text class="note ar" x="1004" y="655">implementation-ready specs skip this entirely</text>
+<rect class="bg" x="32" y="963" width="933.82" height="15"/>
+<text class="note" x="36" y="974">Approval covers the newest proposal only and can’t be self-approved. Its amendments are part of the approved design; a program’s sub-issues are created after it.</text>
+<rect class="bg" x="32" y="1017" width="97.7" height="15"/>
+<text class="band" x="36" y="1028">4 · IMPLEMENT</text>
+<rect class="bg" x="32" y="1524" width="77.0" height="15"/>
+<text class="band" x="36" y="1535">5 · REVIEW</text>
+<rect class="bg" x="32" y="1884" width="339.20000000000005" height="15"/>
+<text class="band" x="36" y="1895">6 · REVISE — when a finalized spec has to change</text>
+<rect class="bg" x="32" y="1977" width="754.2" height="15"/>
+<text class="note" x="36" y="1988">A revision re-enters the flow at the issues (§2). On a learning spec it can also invalidate an approved design, which reopens the gate (§3).</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "sdd",
+  "description": "Spec-driven development on GitHub issues: plan, implement, review and revise features with issues as the single source of truth.",
+  "author": { "name": "MC3 Technologies", "url": "https://github.com/MC3-Technologies" },
+  "homepage": "https://github.com/MC3-Technologies/spec-driven-development",
+  "repository": "https://github.com/MC3-Technologies/spec-driven-development",
+  "license": "MIT",
+  "keywords": ["spec-driven-development", "github-issues", "planning", "code-review", "workflow"]
+}
