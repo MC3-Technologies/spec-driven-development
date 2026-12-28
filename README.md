@@ -42,7 +42,7 @@ It reads your project, asks about what it can't work out, and writes:
 
 | File | Holds |
 |---|---|
-| `sdd.md` | Repo, stack, roles, your changes to the workflow, conventions, security context, design system |
+| `sdd.md` | Repo, stack, roles, how previews and releases work, your changes to the workflow, conventions, security context, design system |
 | `CLAUDE.md` | Your typecheck, lint, build and test commands, the git rules, and the install command for teammates |
 | `.claude/settings.json` | The entry that declares the plugin for this repo |
 
@@ -54,16 +54,17 @@ Describe what you want, or name the skill.
 
 | Say | Skill | What happens |
 |---|---|---|
-| "Let's plan a feature" | `sdd:spec-planning` | A design conversation that ends in an overview issue and sub-issues, detailed enough to build from |
+| "Let's plan a feature" | `sdd:spec-planning` | A design conversation that ends in an overview issue and sub-issues, detailed enough to build from and each safe to ship to `main` on its own |
 | "Spec this for a junior" | `sdd:spec-planning-learning` | A spec that states outcomes only. The dev designs it and gets that approved before any code |
-| "Let's implement #42" | `sdd:spec-implementation` | Branch, test-first build, checks, a list of what to look at, PR |
+| "Let's implement #42" | `sdd:spec-implementation` | Branch from `main`, test-first build, checks, PR into `main`, preview, a list of what to look at |
 | "Do a full review" | `sdd:full-review` | Spec, code and security reviews in parallel, merged into one table with steps to reproduce each finding |
 | "The spec is out of date" | `sdd:spec-revision` | Unbuilt specs are edited. Shipped specs are amended, never rewritten |
 
-Two defaults to know about:
+Three defaults to know about:
 
-- **Claude doesn't commit, push or merge** unless you say so for that piece of work, and it never adds an AI signature. Saying "go fully through" on a spec lets it go as far as an open PR. It never merges into `main`.
-- **You check the browser, not Claude.** It runs your typecheck, lint, build and tests, then tells you what to look at. Say "use Playwright" to have it do that part too.
+- **Every sub-issue ships to `main` on its own.** There are no overview or feature branches. Each one is checked on its PR's preview deployment, then merged before the next one that depends on it starts. Planning splits the work so `main` is safe after every merge.
+- **Claude doesn't commit or push** unless you say so for that piece of work, and it never adds an AI signature. Saying "go fully through" on a spec lets it go as far as an open PR. It never merges: that's always yours.
+- **You check the browser, not Claude.** It runs your typecheck, lint, build and tests, then tells you what to look at on the preview. Say "use Playwright" to have it do that part too.
 
 [docs/design.md](docs/design.md) explains why it works this way.
 

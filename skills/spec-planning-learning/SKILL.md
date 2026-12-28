@@ -78,6 +78,7 @@ Nothing there mentions two tabs open at once, a reply that dies halfway, or what
   - legal, compliance and retention obligations
   - contracts something outside this feature already depends on
   - hard external limits: a deadline, a vendor, a budget
+  - how work ships here: every piece merges to `main` on its own and has to be safe there by itself. State the rule. How the design meets it is the dev's to work out
 - **No, but it can be settled at review** → leave it out. A good proposal names it as an assumption, and the mentor confirms or corrects it at the gate.
 
 Never leave a trap. If a spec is silent on something from the "state it" list, that's a mistake in the spec, not a lesson.
@@ -96,8 +97,8 @@ Ask everything `sdd:spec-planning` Phase 1 asks — rough description, decisions
 
 1. **Who is building this, and what do you want them to learn from it?** This sets how much "How It Should Work" gives away. Someone on their first feature needs more of the picture than someone on their fifth.
 2. **One issue or a program?**
-   - **Single issue** — one dev, one branch. The proposal is the design.
-   - **Program** — an overview issue too big for one branch. The proposal is the design *and* how the dev wants to split it into sub-issues.
+   - **Single issue** — one dev, one PR. The proposal is the design.
+   - **Program** — an overview issue too big for one PR. The proposal is the design *and* how the dev wants to split it into sub-issues.
 3. **Is there a deadline?** This mode is slower by construction: a gate, and usually more than one round, because the first proposal rarely finds everything. If the work has to ship this week, use implementation-ready mode and teach on the next one. Say that plainly.
 
 Derive the feature slug from the intended overview issue title, exactly as in implementation-ready mode.
@@ -195,12 +196,12 @@ Reject when it **fails a requirement**, **breaks an access boundary**, **is sile
 
 ### Programs: pitching the sub-issues
 
-A program's proposal carries a `### Sub-Issues` section: the split the dev wants and why. For each sub-issue: a title, what it delivers, its acceptance criteria, what it depends on, and **where its design lives**:
+A program's proposal carries a `### Sub-Issues` section: the split the dev wants and why. For each sub-issue: a title, what it delivers, its acceptance criteria, what it depends on, how it ships (what's live once it merges, and why `main` is safe if nothing after it lands), and **where its design lives**:
 
 - **This proposal** — the design above already covers it down to the code.
 - **Its own proposal** — it goes through its own gate before it's built. This is for slices whose detail can't honestly be settled yet, or when the whole design won't fit in one comment (GitHub caps a comment at 64KB, like a body). The program proposal still settles whatever the slices share: the architecture, the data they have in common, and the contracts between them.
 
-The mentor reviews the split along with the design. The usual reasons to push back: a slice that delivers nothing on its own, the same decision left to two slices, an order that doesn't work, or a requirement no slice delivers.
+The mentor reviews the split along with the design. The usual reasons to push back: a slice that isn't safe in `main` on its own (`sdd:spec-planning` → **Every sub-issue ships to `main` on its own**), a slice that delivers nothing on its own, the same decision left to two slices, an order that doesn't work, or a requirement no slice delivers.
 
 **After approval, create the sub-issues** from the approved split, with the sub-issue template below. Claude can do this on request, because the thinking is done. Transcribe what was approved, amendments included, and add nothing: if a slice is too thin to write up, that's a gap in the proposal and it goes back to the dev. Then link each one under the overview and fill in the overview's Implementation Order.
 
@@ -237,7 +238,7 @@ On a program the mentor writes the overview's criteria, for the feature as a who
 - [ ] `**Spec Mode**: learning` is in the header, and the banner is at the top
 - [ ] Every requirement is numbered, outcome-level, and checkable without knowing the design
 - [ ] Nothing in the issue lists questions, decisions or areas for the dev to cover
-- [ ] Everything on the "state it" list is stated: access rules in plain words, policy calls, scope, compliance, outside contracts, hard limits
+- [ ] Everything on the "state it" list is stated: access rules in plain words, policy calls, scope, compliance, outside contracts, hard limits, and that every piece ships to `main` on its own
 - [ ] No design has leaked in: no tables, functions, endpoints or file paths, unless they already exist and are a stated limit
 - [ ] The Design Gate section is present, with the AI-implementation field set
 - [ ] Acceptance criteria are 3–7 outcome-level rows
@@ -305,6 +306,8 @@ already exists that this joins up with. Describe behaviour, not construction.>
 <Only what the dev couldn't find out alone: access rules in plain words, policy calls already
 made, compliance, outside contracts, hard limits.>
 
+- Every piece of this merges to `main` on its own, and has to be safe there even if nothing after
+  it lands. There is no shared branch to collect unfinished work on.
 - ...
 
 ## Acceptance Criteria
@@ -323,8 +326,9 @@ Implementation does not start until a design proposal on this issue is approved.
    build it from your proposal without asking you a single question, down to the code.
 2. Give your reasons, what you considered and rejected, and every assumption you made.
 3. <Program only> Include a `### Sub-Issues` section: how you want to split the work and why.
-   For each one: title, what it delivers, acceptance criteria, what it depends on, and whether
-   its design is covered here or needs its own proposal.
+   For each one: title, what it delivers, acceptance criteria, what it depends on, what's live
+   once it merges and why `main` is safe if nothing after it lands, and whether its design is
+   covered here or needs its own proposal.
 4. Wait for a `## Design Approved` comment before writing code. If you revise, post the whole
    proposal again.
 
@@ -336,8 +340,8 @@ Implementation does not start until a design proposal on this issue is approved.
 
 ## Implementation Order
 
-| # | Sub-Issue | GitHub | Design | Depends On | Can Parallel With |
-|---|-----------|--------|--------|------------|-------------------|
+| # | Sub-Issue | GitHub | Design | Depends On | Can Parallel With | Live After Merge |
+|---|-----------|--------|--------|------------|-------------------|------------------|
 ```
 
 ---
@@ -357,6 +361,7 @@ For a sub-issue whose design is covered by the program proposal:
 Link to them, don't copy them.>
 
 **Requirements covered**: R1, R3 (from #<overview>)
+**Live after this merges**: <from the approved split>
 
 ## Acceptance Criteria
 
@@ -379,6 +384,7 @@ For a sub-issue with its own gate:
 <What this slice delivers, from the approved split.>
 
 **Requirements covered**: R2 (from #<overview>)
+**Live after this merges**: <from the approved split>
 
 ## Acceptance Criteria
 

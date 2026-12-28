@@ -33,11 +33,11 @@ The agents ship with this plugin (`sdd:<name>`) and carry their own review crite
 
 | Agents | This session | The dev |
 |--------|-------------|---------|
-| Read the spec, the diff, and surrounding code | Triage the findings | Runs the repro recipes against their dev server |
+| Read the spec, the diff, and surrounding code | Triage the findings | Runs the repro recipes against the PR's preview |
 | Produce findings, attack paths, and a step-by-step repro recipe per finding | Every code edit, every question to the dev | Reports back what they actually saw |
 | Nothing else — read-only, no app, no questions | Hands the dev one grouped, role-tagged check list | Decides what merges |
 
-This isn't a preference. An agent has no way to ask the dev to sign in as a different role and wait, and three agents editing one working tree corrupt each other's changes. **The agents never drive a browser, and by default neither does this session.** Automated browser validation costs far more context than it returns; a dev with the app already open settles the same question in seconds. The one exception: if the dev explicitly okays Playwright, this session may run the browser-side recipes itself, following **Browser validation (dev opt-in)** in `sdd:spec-implementation` (Step 7). Report each one with the agent's own outcome wording (`Vulnerable` / `Safe`, `Broken` / `Correct`) and what you actually saw.
+This isn't a preference. An agent has no way to ask the dev to sign in as a different role and wait, and three agents editing one working tree corrupt each other's changes. **The agents never drive a browser, and by default neither does this session.** Automated browser validation costs far more context than it returns; a dev with the app already open settles the same question in seconds. The one exception: if the dev explicitly okays Playwright, this session may run the browser-side recipes itself, following **Browser validation (dev opt-in)** in `sdd:spec-implementation` (Step 8). Report each one with the agent's own outcome wording (`Vulnerable` / `Safe`, `Broken` / `Correct`) and what you actually saw.
 
 **Git.** Committing fixes made during resolution follows **Git Permissions** in `sdd:spec-implementation`. The default is no, and commits never carry attribution.
 
@@ -51,7 +51,7 @@ This isn't a preference. An agent has no way to ask the dev to sign in as a diff
 
 The dev will typically invoke this as:
 
-> "I'm on branch `[branch]` with a PR open to merge into `[feature-branch]`. The feature is `[feature title]`, sub-spec `[sub-spec title]`. Can you do a full review?"
+> "I'm on branch `[branch]` with a PR open to merge into `main`. The feature is `[feature title]`, sub-spec `[sub-spec title]`. Can you do a full review?"
 
 Confirm you have:
 - Feature title and sub-spec title (so the validator can locate the spec)
@@ -234,11 +234,11 @@ These are mechanical, have one correct fix, and carry no trade-off. They're list
 
 ## Dev Verification
 
-Every finding lands `Unverified` with a step-by-step recipe behind it — `REPRO` from `code-reviewer` for `C*` rows, `REPRO` from `security-reviewer` for `S*` rows. You don't run them; the dev does, against their own dev server. Your job is to hand over a block they can work through top to bottom without ever opening the findings table.
+Every finding lands `Unverified` with a step-by-step recipe behind it — `REPRO` from `code-reviewer` for `C*` rows, `REPRO` from `security-reviewer` for `S*` rows. You don't run them; the dev does, against the PR's preview, or their own dev server where the preview can't show it (`sdd.md` → **Preview and release**). Never production: some recipes are exploits. Put the preview's URL in each recipe in place of `localhost`. Your job is to hand over a block they can work through top to bottom without ever opening the findings table.
 
 Offer it before resolution:
 
-> "Every finding came back with steps to reproduce it. Running them takes a few minutes against your dev server and tells us which ones are actually real — want the block, or should I go straight to fixes?"
+> "Every finding came back with steps to reproduce it. Running them takes a few minutes against the preview and tells us which ones are actually real — want the block, or should I go straight to fixes?"
 
 If they want it, reformat both agents' recipes into **one** list. Order by cost to the dev, not by severity: group by whatever role or setup they share, worst finding first within each group.
 
@@ -301,7 +301,7 @@ Fixes are applied here, in this session — never by an agent. Parallel edits to
 
 ## Post-Fix Validation
 
-After applying fixes, validate before marking any finding resolved.
+After applying fixes, validate before marking any finding resolved. A re-check on the preview only counts once the fix is pushed and the preview has redeployed.
 
 **Spec gaps (`V*`)**: re-check the criterion against the changed code, end to end — criteria are outcome-level, so tracing one layer isn't enough. Only `Met` closes it.
 

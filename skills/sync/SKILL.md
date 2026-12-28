@@ -45,9 +45,10 @@ Compare it with `<new installPath>/skills/init/sdd-template.md`, not with the co
 
 - **A section or table row the template has and the project doesn't:** research the value as `/sdd:init` Step 2 does, ask about what the code can't tell you, and add it.
 - **A section the project has and the template doesn't:** leave it, and mention it.
-- **Anything already filled in:** never change it.
+- **Anything already filled in:** never change it, except as the next point allows.
+- **A workflow adjustment for something the workflow no longer has** (a rule about overview or feature branches, say): show it to the dev, say what replaced it, and remove it only if they agree. Look in any `sdd/*.md` files it links to as well, and check the `CLAUDE.md` git rules for the same thing.
 
-If nothing is missing, don't touch the file.
+If nothing is missing or out of date, don't touch the file.
 
 ## Step 5 - Finish
 

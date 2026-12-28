@@ -215,6 +215,32 @@ batch-fix / one-by-one split the resolution flow already had.
 
 ---
 
+### Every sub-issue ships to `main`
+
+Sub-issues used to merge into an overview branch, which collected the whole feature. Two things were
+wrong with that. The feature reached production as one large, late release, and the workflow never said how that
+branch got to `main` or who reviewed it as a whole.
+
+Now each sub-issue branches from `main`, is checked on its own preview, and merges to `main`. The
+overview is only an issue: the plan and the tracker.
+
+**This moves the hard part into planning.** An overview branch forgave a bad split, because nothing was
+live until the end. Now every merge may be a release, so planning asks of each sub-issue: *if we merged
+this one and stopped, would production be fine?* The answer is written in its **Shipping to main**
+section, and Implementation Order lists what's live after each merge, so the whole path can be read
+before anything is built. The code reviewer checks the same thing on the diff.
+
+- **Hiding unfinished work is simplest-first.** Usually the link or route ships last. Flags are for
+  when that can't work, because each one is a second version of the product until someone removes it.
+- **The dev validates after the PR opens, not before,** because the preview needs the PR. It's closer to
+  production than a laptop, and it's the exact commit that will merge.
+- **Claude never merges.** It used to be able to, with a grant, when the target was an overview branch.
+  With every PR going to `main`, a person decides each release.
+
+**The cost, honestly.** Dependent sub-issues wait for each other's merge, so a long chain is slow and
+reviews have to be prompt. Changing something already in use takes more sub-issues: add, move over,
+remove. A repo with no previews has to name what stands in for them.
+
 ### Implementation is test-first by default
 
 Outcome-level criteria change what TDD is worth. A criterion is a statement about what the product
@@ -243,7 +269,7 @@ re-run the exploit. It worked, and it was **wildly** expensive — a single acce
 could eat more context than the implementation it was checking, for a question the dev answers in
 seconds on a screen they already have open.
 
-So the browser came out by default. Every skill that used to validate visually now splits the work:
+So the browser came out by default. Every skill that used to validate visually now splits the work, with the dev's half done on the PR's preview:
 
 | Claude verifies | The dev verifies |
 |---|---|
@@ -280,9 +306,9 @@ drive a browser. Claude never offers it unprompted. Rules: *Browser validation (
 
 Tell Claude to **"go fully through"** on a spec implementation and it takes each selected sub-issue
 all the way to an open PR without stopping at the usual checkpoints. For each sub-issue it makes the
-branch, implements the issue, self-checks, validates every acceptance criterion in the browser
-through the Playwright MCP tools, then commits, pushes and opens the PR. It asks everything it needs
-up front (sub-issues, test accounts per role, dev server) and then runs.
+branch, implements the issue, self-checks, commits, pushes, opens the PR with its preview, then
+validates every acceptance criterion on that preview through the Playwright MCP tools. It asks
+everything it needs up front (sub-issues, test accounts per role) and then runs.
 
 The request is itself the grant. It covers commit, push, PR and Playwright for the selected
 sub-issues and nothing else: **it never merges**, and the PR review is where the dev signs off. It
@@ -293,12 +319,11 @@ settle land in the PR's `## Validation` section as manual checks. Details: *Full
 
 ### Git: default no, never signed
 
-Claude creates branches, opens PRs and cleans up merged branches. It does **not commit, push or
-merge** unless the dev explicitly grants it, naming the action ("commit and push", "merge once I
-approve") and the scope (this sub-issue, or the whole feature). Permission to commit isn't permission
-to push or merge, grants don't carry across sessions, and Claude never asks for them. Even with a
-grant it won't force-push, merge into `main`, merge past failing checks or open `Blocking` / `HIGH`+
-findings, or use `--admin`.
+Claude creates branches, opens PRs and cleans up merged branches. It does **not commit or
+push** unless the dev explicitly grants it, naming the action ("commit and push") and the scope (this
+sub-issue, or the whole feature). Permission to commit isn't permission to push, grants don't carry
+across sessions, and Claude never asks for them. **It never merges**, and there's no grant for it. Even
+with a grant it won't force-push, push to `main`, or use `--admin`.
 
 Commits and PR bodies **never carry an AI signature**: no `Co-Authored-By: Claude` trailer, no
 "Generated with Claude Code" footer. The skills and the `CLAUDE.md` section `/sdd:init` writes both

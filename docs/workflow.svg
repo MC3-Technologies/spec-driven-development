@@ -106,7 +106,7 @@
 <text class="cap" x="552" y="506">LEARNING · the spec owns the outcomes, the dev finds and designs the rest</text>
 <rect class="k-gh" x="176" y="548" width="688" height="53" rx="9"/>
 <text class="t-gh" x="192" y="571">GitHub issues — the single source of truth</text>
-<text class="cap" x="192" y="589">lean overview hub + sub-issues · Spec Mode marker · 64KB limit: split, never truncate</text>
+<text class="cap" x="192" y="589">lean overview hub + sub-issues · each one safe to ship to main alone · 64KB limit: split, never truncate</text>
 <rect class="k-ghost" x="36" y="671" width="468" height="53" rx="9" stroke-dasharray="5 4"/>
 <text class="t-ghost" x="52" y="694">Implementation-ready → straight to implement</text>
 <text class="cap" x="52" y="712">the design is already in the spec</text>
@@ -125,7 +125,7 @@
 <text class="t-gh" x="796" y="935">## Design Approved</text>
 <rect class="k-skill" x="176" y="1044" width="688" height="53" rx="9"/>
 <text class="t-skill mono" x="192" y="1067">sdd:spec-implementation</text>
-<text class="cap" x="192" y="1085">reads the spec from GitHub · branches, builds, hands off</text>
+<text class="cap" x="192" y="1085">reads the spec from GitHub · branches from main, builds, opens the PR</text>
 <rect class="k-learn" x="176" y="1125" width="688" height="53" rx="9"/>
 <text class="t-learn" x="192" y="1148">Step 2.5 — the learning gate</text>
 <text class="cap" x="192" y="1166">design approved? · AI implementation after approval: permitted | not permitted</text>
@@ -139,11 +139,12 @@
 <text class="note" x="36" y="1290">Recon is inline — no scout agent: the paths and patterns are needed open, not summarised.</text>
 <rect class="bg" x="32" y="1295" width="514.48" height="15"/>
 <text class="note" x="36" y="1306">On a learning spec the approved design is the how; the requirements are what it must satisfy.</text>
-<rect class="k-human" x="176" y="1358" width="688" height="53" rx="9"/>
-<text class="t-human" x="192" y="1381">The dev validates in a running app</text>
-<text class="cap" x="192" y="1399">Claude verifies typecheck / lint / build / tests and traces every criterion · Playwright if dev okays · 3 fix rounds</text>
-<rect class="k-gh" x="276" y="1437" width="488" height="44" rx="9"/>
-<text class="t-gh" x="292" y="1464">PR → the feature branch, never main</text>
+<rect class="k-gh" x="176" y="1358" width="688" height="53" rx="9"/>
+<text class="t-gh" x="192" y="1381">PR → main, with its own preview deployment</text>
+<text class="cap" x="192" y="1399">Claude checks typecheck / lint / build / tests and traces every criterion first · no overview or feature branch</text>
+<rect class="k-human" x="276" y="1437" width="488" height="44" rx="9"/>
+<text class="t-human" x="292" y="1455">The dev validates on the preview</text>
+<text class="cap" x="292" y="1472">Playwright if the dev okays it · 3 fix rounds</text>
 <rect class="k-skill" x="176" y="1551" width="688" height="53" rx="9"/>
 <text class="t-skill mono" x="192" y="1574">sdd:full-review</text>
 <text class="cap" x="192" y="1592">the entry point for every review — full or single-dimension</text>
@@ -160,8 +161,8 @@
 <text class="t-human" x="192" y="1732">Triage → the dev verifies → fix</text>
 <text class="cap" x="192" y="1750">agent output is claims, not facts · security repro recipes are the dev’s to run · unverified stays unverified</text>
 <rect class="k-gh" x="276" y="1788" width="488" height="53" rx="9"/>
-<text class="t-gh" x="292" y="1811">Merge · issue closed · branch deleted</text>
-<text class="cap" x="292" y="1829">The dev merges · Claude only with an explicit grant</text>
+<text class="t-gh" x="292" y="1811">Dev merges to main · issue closed · branch deleted</text>
+<text class="cap" x="292" y="1829">Claude never merges · then the next sub-issue starts from main</text>
 <rect class="k-skill" x="36" y="1911" width="468" height="53" rx="9"/>
 <text class="t-skill mono" x="52" y="1934">sdd:spec-revision</text>
 <text class="cap" x="52" y="1952">unmerged → edit in place · merged → amend, never rewrite</text>

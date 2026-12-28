@@ -29,6 +29,22 @@ the workflow newly needs and never changes what's already here.
 <!-- <companion-repos>: other repos that features here often change too, as org/repo. For each: which side owns the
      contract (the API), and its usual local path. Write "none" if there are none. -->
 
+## Preview and release
+
+<!-- Every sub-issue is checked on its PR's preview, then merges to the default branch on its own.
+     "Limits" is what a preview can't show or do: missing integrations, synthetic data only, which
+     sign-ins work. If there are no previews, write "none" in the first row and fill in the last:
+     the dev server, a plan, a test suite. -->
+
+| | |
+|---|---|
+| Start a preview | |
+| Preview URL | |
+| Data and sign-in | |
+| Limits | |
+| Merging to the default branch releases to | |
+| If there's no preview, validate with | |
+
 ## Workflow adjustments
 
 <!-- Where this repo does the workflow differently: extra sub-issue sections, review categories,
