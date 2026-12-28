@@ -92,7 +92,7 @@ The issue is still a blueprint. Nothing has been built against it, so rewriting 
    ```bash
    gh issue view <number> --repo <org>/<repo> --json body --jq '.body | length'
    ```
-5. If the revision changes dependencies or ordering, update the **overview issue's** Implementation Order table too.
+5. If the revision changes dependencies, ordering or what's live after a merge, update the issue's **Shipping to main** section and the **overview issue's** Implementation Order table too. Then walk the remaining merges again: after each one, is production still fine if nothing else lands?
 6. Record the change in the overview's **Design Decisions** table (what changed and why) — the audit trail should show the plan moved.
 
 ---
@@ -138,7 +138,7 @@ The issue is the historical record of what was approved and shipped. **Do not re
    ```
    Example: `feat: invoice approvals - rev: notify vendor on reject (amends #271)`.
 
-   The amendment body is a normal sub-issue body (see `sdd:spec-planning` → Sub-issue body format): Description (what's changing and why vs. what #N shipped), the affected layers, Auth, Edge Cases, its **own Acceptance Criteria**, and Implementation Notes.
+   The amendment body is a normal sub-issue body (see `sdd:spec-planning` → Sub-issue body format): Description (what's changing and why vs. what #N shipped), the affected layers, Auth, Edge Cases, **Shipping to main**, its **own Acceptance Criteria**, and Implementation Notes.
 
    ```bash
    gh issue create \
@@ -171,7 +171,7 @@ The issue is the historical record of what was approved and shipped. **Do not re
 
 5. **Revise any unbuilt sub-issues the impact analysis flagged.** They're unmerged, so they're edited in place per Step 2. Skipping this is how a spec quietly rots: the amendment ships, nothing breaks, and the stale sub-issue detonates whenever someone gets around to building it.
 
-6. The amendment now goes through the **normal implementation flow** — its own branch + PR, targeting the feature branch, exactly like any sub-issue. See `sdd:spec-implementation`.
+6. The amendment now goes through the **normal implementation flow** — its own branch, preview and PR into `main`, exactly like any sub-issue. Its body needs a **Shipping to main** section like any other, and it's changing something already live, so check whether it has to be split into add, move over, remove (`sdd:spec-planning` → **Every sub-issue ships to `main` on its own**). See `sdd:spec-implementation`.
 
 ---
 

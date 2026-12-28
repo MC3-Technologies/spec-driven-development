@@ -76,7 +76,7 @@ Before creating anything on GitHub, verify `gh` is available and authenticated (
 
 The feature slug (used for any local working-artifact folder and for issue titles) should be derived from the intended overview issue title (e.g. `feat-saved-filters`, `enhancement-architecture-queue-based-imports`).
 
-> **Note — not every feature needs sub-issues.** If the feature is small enough to implement in a single pass on one branch, the overview issue alone is sufficient. Only introduce sub-issues when the work naturally splits into independent, sequentially-dependent, or parallelisable chunks. When in doubt, start with just the overview and add sub-issues if the scope warrants it. See **Phase 3 — Decomposition** for how to split.
+> **Note — not every feature needs sub-issues.** If the feature is small enough to ship in one PR, the overview issue alone is sufficient. Only introduce sub-issues when the work naturally splits into independent, sequentially-dependent, or parallelisable chunks. When in doubt, start with just the overview and add sub-issues if the scope warrants it. See **Phase 3 — Decomposition** for how to split.
 
 ---
 
@@ -103,6 +103,7 @@ Work through these areas in order, skipping any the dev has already decided:
 6. **Edge cases & error states** — what happens when things go wrong
 7. **Out of scope** — explicitly name what this feature does NOT do to prevent scope creep later
 8. **Cross-repo contract & release order** — only for features that span repos: what the contract between the repos is, and which side ships first. See **Features that span repos** in Phase 3.
+9. **The path to `main`** — how the feature goes live piece by piece: what ships first, what users see after each merge, and what stays hidden until when. See **Every sub-issue ships to `main` on its own** in Phase 3. Settle this before writing sub-issues, because it decides where they split.
 
 The first seven areas are also the **horizontal decomposition axis** — keep them in mind, because when a capability is too big for one sub-issue you'll split it along these layer lines (see Phase 3).
 
@@ -123,7 +124,7 @@ Default to yes if the dev doesn't respond explicitly. Never batch more than 2–
 The overview issue body contains **only**:
 - **Background, Goals, Non-Goals**
 - **Design Decisions table** — the audit trail of every decision made during planning
-- **Implementation Order table** — sub-issues with dependencies + parallelism notes
+- **Implementation Order table** — sub-issues with dependencies, parallelism notes, and what's live after each merge
 - **Links to all sub-issues**
 
 All heavy detail — data model, service-method signatures, <backend-compute> actions, frontend specifics, auth rules, edge cases — lives in the **sub-issues**, never in the overview. A well-formed overview is small and stays small even for a 20-sub-issue feature.
@@ -143,9 +144,28 @@ Since there is no local file to `wc -m`, measure the drafted body **before** cre
 gh issue view <number> --repo <org>/<repo> --json body --jq '.body | length'
 ```
 
+### Every sub-issue ships to `main` on its own
+
+There is no overview or feature branch. The overview is an issue that plans and tracks the work, and nothing more. Each sub-issue branches from `main`, is tested on its own preview deployment, and merges to `main` before the next one that depends on it starts. In many repos that merge is a production release (`sdd.md` → **Preview and release** says what it does here).
+
+So plan the feature as a series of releases. Ask this of every sub-issue:
+
+> **If we merged this one and stopped, would production be fine?**
+
+If the answer is no, the split is wrong. Fix it here, because the build can't.
+
+- **Order it so each merge is safe.** Something that is used ships before the thing that uses it.
+- **Keep unfinished work out of reach, the simplest way that works.** Usually that means the link, route or call that exposes it ships in the last sub-issue. Use a feature flag only when that can't work: when it changes something users already rely on, or has to be turned on for some people first. If you use one, name it, say who has it on, and plan the sub-issue that removes it.
+- **Hidden isn't protected.** A page with no link and an endpoint nobody calls are still reachable. Auth ships in the same sub-issue as the surface it guards, never later.
+- **Migrations work with the code already running.** The old version may still be serving while the migration runs, and a rollback puts it back without undoing the migration.
+- **Changing or removing something in use takes more than one sub-issue:** add the new shape, move readers, writers and existing data to it, then remove the old one. This covers columns, API fields, events and stored formats. Plan the removal now as its own sub-issue, or it never happens.
+- **It can be checked on its own preview.** Say what the preview needs: seed data, a role, a flag turned on. If it can't show something, say what stands in.
+
+If a piece can't be made safe on its own, make it part of the sub-issue that completes it. If that's too big to review, raise it with the dev. Never plan a shared branch to hold it.
+
 ### How to decompose — split by seam, not by size
 
-The size limit is a backstop, not the driver. Split along natural implementation boundaries so that **one sub-issue = one branch = one PR = one coherent, independently-reviewable unit of work**. Decompose along real seams and staying under the limit falls out for free. If you're only splitting to fit the byte limit, you've under-split earlier.
+The size limit is a backstop, not the driver. Split along natural implementation boundaries so that **one sub-issue = one branch = one PR into `main` = one coherent unit of work that can be reviewed and released alone**. Decompose along real seams and staying under the limit falls out for free. If you're only splitting to fit the byte limit, you've under-split earlier.
 
 Apply two axes, **in this priority order**:
 
@@ -153,7 +173,7 @@ Apply two axes, **in this priority order**:
 Slice the feature into user-facing capabilities / pillars. Each capability becomes a sub-issue with its own acceptance criteria, buildable and shippable on its own branch. Reach for this first — it produces sub-issues that map cleanly to branches and PRs.
 
 **Axis 2 — Horizontal (by layer). Only when a capability is still too big.**
-If a single capability's detail still approaches the soft cap, split *that capability* along the Phase 2 layer lines — data model, service layer, <backend-compute>, frontend — as **nested sub-issues** under it. This is a second cut, used only when the vertical slice wasn't enough on its own.
+If a single capability's detail still approaches the soft cap, split *that capability* along the Phase 2 layer lines — data model, service layer, <backend-compute>, frontend — as **nested sub-issues** under it. This is a second cut, used only when the vertical slice wasn't enough on its own. Each layer still merges to `main` alone, so order them from the data model up and expose the capability in the last one.
 
 **Cross-cutting concerns live inside the sub-issue they belong to.** Auth rules and edge cases are **not** their own sub-issues — auth for a capability is meaningless without the capability. Because each sub-issue is read in isolation (there is no local file open beside it), every sub-issue must self-contain the data-model slice, service methods, auth rules, and edge cases relevant to *its* work.
 
@@ -175,11 +195,12 @@ This repo works alongside <companion-repos>. A feature that changes more than on
 ### The decomposition recipe
 
 1. Draft the full spec content during the design conversation.
-2. **One branch enough to build it?** → No sub-issues; the overview holds it all. (If a single-branch feature's spec exceeds the soft cap, the feature is too big for one branch — that's a scoping signal, not a splitting problem. Raise it with the dev.)
+2. **One PR enough to ship it?** → No sub-issues; the overview holds it all, including **Shipping to main**. (If a single-PR feature's spec exceeds the soft cap, the feature is too big for one PR — that's a scoping signal, not a splitting problem. Raise it with the dev.)
 3. **Otherwise** → cut **vertical** capability slices; each becomes a sub-issue.
 4. **Any slice still near the soft cap?** → cut *that slice* **horizontal** by layer into nested sub-issues.
 5. Push all layer / auth / edge-case detail **down** into the owning sub-issue. The overview keeps only hub content.
-6. **Verify:** no body over 50K, and each sub-issue is independently buildable with its own acceptance criteria.
+6. **Walk the merges in order.** After each one, is production fine if nothing else ever lands? If not, re-cut or reorder.
+7. **Verify:** no body over 50K, and each sub-issue is independently buildable and releasable with its own acceptance criteria.
 
 ### Sub-issue body format
 
@@ -203,6 +224,13 @@ handler actions, components — enough to build without further questions.>
 
 <How this sub-issue's behaviour degrades when things go wrong.>
 
+## Shipping to main
+
+- **Live after this merges**: <what users can see or do that they couldn't before, or "nothing visible yet">
+- **Kept out of reach**: <what's unfinished, what hides it, and which sub-issue exposes it, or "none">
+- **Existing data and callers**: <why the migration or contract change works with the version already running, or "no change">
+- **Check on the preview**: <roles, seed data and flags needed, and anything the preview can't show>
+
 ## Acceptance Criteria
 
 <3–7 outcome-level criteria. See "Writing acceptance criteria" below — user-story
@@ -216,7 +244,7 @@ shape, observable, covering this sub-issue's purpose rather than its parts.>
 <Gotchas, patterns to follow, files likely to change.>
 ```
 
-Omit layer headings that don't apply. Keep each body under the soft cap.
+Omit layer headings that don't apply. Never omit **Shipping to main**. Keep each body under the soft cap.
 
 ### Writing acceptance criteria
 
@@ -248,6 +276,7 @@ The wrong-altitude rows aren't wrong *facts* — they're in the wrong section. F
 - **Every criterion is observable.** Someone can exercise the product and answer yes or no. "The service method exists" is not observable; "the list returns the vendor's own invoices and nobody else's" is.
 - **Cover the purpose, not the parts.** Read the Description, then ask: *if all of these pass, has the thing described actually been built?* If "all met" is possible while the honest answer is no, the criteria are at the wrong altitude.
 - **Non-user-facing slices still get outcome criteria.** For a service-layer or migration sub-issue the "user" is the next consumer: `Every existing record is backfilled with a status of 'draft' and none are left null.` — an outcome, not "add a migration file".
+- **Every criterion is checkable when this sub-issue merges.** One that only holds once a later sub-issue lands belongs to that later one. Where existing behaviour is at risk, make its survival a criterion: `Vendors see the current invoice list unchanged.`
 - **Auth and edge cases earn a criterion only where they're part of the outcome.** One boundary criterion — `A <role-b> cannot reach another tenant's invoices through the filter` — beats six covering each failure branch. The branch-by-branch behaviour already lives in Edge Cases & Error States.
 - **Criteria are not the spec.** If a detail only appears in the acceptance criteria, it's in the wrong place — move it up into the layer sections and let the criterion state the outcome it serves.
 
@@ -350,19 +379,19 @@ After creating the overview issue, record its number in the Design Decisions / I
 
 ## Phase 4 — Implementation Order
 
-If the feature has no sub-issues, skip this phase — the overview issue is the implementation plan and a single branch covers everything.
+If the feature has no sub-issues, skip this phase — the overview issue is the implementation plan and a single PR into `main` covers everything.
 
-Before closing out the planning session, define the order in which sub-issues should be completed. Record this in the overview's Implementation Order table with a one-line rationale for each dependency.
+Before closing out the planning session, define the order in which sub-issues should be completed. This is also the order they reach `main`. Record it in the overview's Implementation Order table, with a one-line rationale for each dependency and what's live after each merge.
 
 Example:
 ```
-1. #42 service layer update — must exist before any UI or backend can reference new paths
-2. #43 backend mutation update — depends on new service layer; unblocks frontend
-3. #44 frontend filter ui — depends on backend mutation
-4. #45 documentation — can run in parallel with #44
+1. #42 service layer update — must exist before any UI or backend can reference new paths. Live after: nothing visible, no caller yet
+2. #43 backend mutation update — depends on new service layer; unblocks frontend. Live after: nothing visible, endpoint is guarded and unused
+3. #44 frontend filter ui — depends on backend mutation. Live after: users can filter
+4. #45 documentation — can run in parallel with #44. Live after: docs published
 ```
 
-This order is what the implementer (Claude) will follow. If a sub-issue can be done in parallel with another, note it explicitly.
+This order is what the implementer (Claude) will follow. A sub-issue starts only once everything it depends on is in `main`, so a long chain is slow: prefer sub-issues that don't depend on each other. If one can be done in parallel with another, note it explicitly. Parallel sub-issues can merge in either order, so each must be safe without the other.
 
 ---
 
@@ -380,7 +409,10 @@ Structural facts about the spec, checkable without judgement:
 
 - [ ] Every sub-issue has an Acceptance Criteria section with 3–7 outcome-level criteria — no implementation-detail checkboxes (see **Writing acceptance criteria**)
 - [ ] For each sub-issue: if every criterion passed, the thing its Description promises would actually be built
-- [ ] Implementation Order is filled in and every dependency has a stated rationale
+- [ ] Every sub-issue (or the overview, if it has none) has a filled-in **Shipping to main** section
+- [ ] Reading Implementation Order top to bottom, production is fine if work stops after any row
+- [ ] Nothing in use is changed or removed in the same sub-issue that adds its replacement, and every temporary flag or old shape has a sub-issue that removes it
+- [ ] Implementation Order is filled in, and every dependency has a stated rationale
 - [ ] Cross-repo features only: each sub-issue is in the repo where its code lives, the contract is written in one place (the product twin), every sub-issue has a `**Twin**:` line that points back at it (or `none — <why>`), and each pair is a single Implementation Order row
 - [ ] Every sub-issue is linked under the overview (`gh api .../sub_issues` returns them all)
 - [ ] No body exceeds the ~50K soft cap:
@@ -442,13 +474,13 @@ Record every decision made during the planning conversation. This is the audit t
 
 ## Implementation Order
 
-Complete sub-issues in this order:
+Each sub-issue merges to `main` on its own, in this order:
 
-| # | Sub-Issue | GitHub | Depends On | Can Parallel With |
-|---|-----------|--------|------------|-------------------|
-| 1 | ... | #... | — | — |
-| 2 | ... | #... | #... | — |
-| 3 | ... | #... | #... | #... |
+| # | Sub-Issue | GitHub | Depends On | Can Parallel With | Live After Merge |
+|---|-----------|--------|------------|-------------------|------------------|
+| 1 | ... | #... | — | — | ... |
+| 2 | ... | #... | #... | — | ... |
+| 3 | ... | #... | #... | #... | ... |
 
 <!-- Cross-repo feature: replace the GitHub column with one column per repo, put each twin pair on one row, and write cross-repo refs in full (owner/repo#n). -->
 **Repos**: <only for cross-repo features: which repo provides the contract, which consumes it>

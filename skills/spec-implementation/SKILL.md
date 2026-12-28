@@ -38,14 +38,14 @@ Your role here is **implementer**. You are not designing — you are building ex
 
 ## Git Permissions — Default Is No
 
-Branch setup (Steps 3–4), opening the PR (Step 8) and post-merge cleanup (Step 10) are yours. **Committing, pushing and merging are not**, unless the dev explicitly grants them.
+Branch setup (Steps 3–4), opening the PR and starting its preview (Step 8) and post-merge cleanup (Step 10) are yours. **Committing and pushing are not**, unless the dev explicitly grants them. **Merging never is.** Every PR goes to `main`, so a person decides each one.
 
-- **Default: no.** Without an explicit grant, the dev commits, pushes and presses Merge. Don't infer permission from "looks good", "ship it", "go ahead", from an earlier session, or from a grant given for a different feature.
-- **A grant is specific.** It names the action ("you can commit", "commit and push", "merge the PRs once I've approved them") and the scope (this sub-issue, or every sub-issue in this feature). Do exactly what was granted. Permission to commit isn't permission to push, and permission to push isn't permission to merge. If the scope is unclear, ask once. Until the dev answers, treat it as no.
-- **Don't solicit it.** Don't ask for commit or merge rights at each step. The dev offers them and you act within them.
-- **Revocable at any time.** "Stop committing" or "I'll handle merges" ends the grant immediately.
-- **Full-run mode is a grant.** It covers committing and pushing the selected sub-issue branches and opening their PRs, and nothing more. See **Full-Run Mode** below.
-- **Even with a grant, never:** force-push, rewrite pushed history, merge anything into `main`, merge with failing required checks or with unresolved `Blocking` / `HIGH`+ findings, or bypass branch protection (`--admin`, `--no-verify`).
+- **Default: no.** Without an explicit grant, the dev commits and pushes. Don't infer permission from "looks good", "ship it", "go ahead", from an earlier session, or from a grant given for a different feature.
+- **A grant is specific.** It names the action ("you can commit", "commit and push") and the scope (this sub-issue, or every sub-issue in this feature). Do exactly what was granted. Permission to commit isn't permission to push. If the scope is unclear, ask once. Until the dev answers, treat it as no.
+- **Don't solicit it.** Don't ask for commit rights at each step. The dev offers them and you act within them.
+- **Revocable at any time.** "Stop committing" ends the grant immediately.
+- **Full-run mode is a grant.** It covers committing and pushing the selected sub-issue branches and opening their PRs with previews, and nothing more. See **Full-Run Mode** below.
+- **Even with a grant, never:** merge a PR or turn on auto-merge, push to `main`, force-push, rewrite pushed history, or bypass branch protection or hooks (`--admin`, `--no-verify`). If the dev asks you to merge, say that merging to `main` is theirs and give them the PR link.
 
 ### No attribution, ever
 
@@ -65,11 +65,11 @@ The grant covers the sub-issues selected for this session:
 
 | Granted | Not granted |
 |---|---|
-| Create the feature and sub-issue branches (Steps 3–4) | Merging. Step 9 is unchanged unless the dev separately grants merges |
+| Create the sub-issue branches (Steps 3–4) | Merging, ever |
 | Implement (Steps 5–6) | Anything on `main` |
-| Validate in the browser through the Playwright MCP tools. This counts as the Step 7 okay | Post-merge cleanup (Step 10), which still waits for the merge |
+| Validate on the preview through the Playwright MCP tools. This counts as the dev's okay in Step 8 | Post-merge cleanup (Step 10), which still waits for the merge |
 | Commit and push each sub-issue branch | Force-push, history rewrites, `--no-verify` |
-| Open the PR (Step 8) without waiting for an okay | Sub-issues the dev didn't select |
+| Open the PR and start its preview (Step 8) without waiting for an okay | Sub-issues the dev didn't select |
 
 All the **Git Permissions** limits and **No attribution, ever** still apply.
 
@@ -79,7 +79,7 @@ A full run should not stall halfway on a question you could have asked at the st
 
 - Which sub-issues, and confirm you'll do them in the overview's Implementation Order
 - The test accounts for each auth role the criteria need (`<role-a>`, `<role-b>`), or confirmation that none are needed
-- Whether the dev server is already running. If it isn't, start it yourself in the background with `<dev-server-command>`, and stop it at the end of the run
+- Only if the repo has no preview (`sdd.md` → **Preview and release**) and its stand-in is the dev server: whether that's already running. If it isn't, start it yourself in the background with `<dev-server-command>`, and stop it at the end of the run
 - For twins in another repo: the twin checkout's path, how to call the product's API locally, and how the consumer takes in and mocks the product's contract. See **Paired cross-repo sub-issues**
 
 Then run without check-ins.
@@ -90,10 +90,11 @@ Then run without check-ins.
 2. **Branch** (Steps 3–4).
 3. **Recon and implement** (Steps 5–6), with every rule unchanged.
 4. **Self-checks** (Step 7, *What you verify yourself*). Typecheck, lint, build and tests must pass.
-5. **Browser validation.** Run each acceptance criterion through Playwright, following **Browser validation (dev opt-in)** in Step 7. Record each as `Pass`, `Fail`, or `Not browser-checkable` with the reason (a role with no test account, an email, a third-party callback). A `Not browser-checkable` criterion doesn't block the run. It goes into the PR as a manual check for the dev.
-6. **Fix failures.** Fix and re-validate, up to 3 rounds per criterion, reading the Playwright console and network output yourself.
-7. **Commit and push.** Stage only the files this sub-issue touched. Follow the repo's commit-message convention, reference the issue, add no attribution, and push the sub-issue branch.
-8. **Open the PR** (Step 8). Add a `## Validation` section to the body with the per-criterion results and the manual checks left for the dev. Also list any spec deviations.
+5. **Commit and push.** Stage only the files this sub-issue touched. Follow the repo's commit-message convention, reference the issue, add no attribution, and push the sub-issue branch.
+6. **Open the PR and start the preview** (Step 8). List any spec deviations in the body.
+7. **Browser validation, on the preview.** Run each acceptance criterion through Playwright, following **Browser validation (dev opt-in)** in Step 8. Record each as `Pass`, `Fail`, or `Not browser-checkable` with the reason (a role with no test account, an email, a third-party callback). A `Not browser-checkable` criterion doesn't block the run. It goes into the PR as a manual check for the dev.
+8. **Fix failures.** Fix, commit, push, wait for the preview to redeploy, and re-validate, up to 3 rounds per criterion, reading the Playwright console and network output yourself.
+9. **Record the result.** Add a `## Validation` section to the PR body with the per-criterion results, the commit they were checked on, and the manual checks left for the dev.
 
 Then move to the next sub-issue. Skip the "ready to move on?" question.
 
@@ -105,9 +106,10 @@ Full-run mode removes checkpoints. It does not remove judgement. Stop the whole 
 - The spec is ambiguous, or contradicts the codebase, in a way that needs a decision (Step 6 **Rules**)
 - Branching produces conflicts
 - A self-check fails and the fix would go outside the sub-issue's scope
-- A criterion still fails Playwright after 3 fix rounds
+- A criterion still fails Playwright after 3 fix rounds. Say so at the top of the PR body, so nobody merges it by mistake
+- The preview won't deploy, and the cause isn't this sub-issue's change
 - The twin checkout is dirty, the product twin's spec check fails, or the consumer's mock can't be confirmed to serve the product twin's spec
-- The next sub-issue depends on an earlier one whose PR isn't merged yet. It branches from the feature branch, which doesn't have that code. Stop after the earlier PR, and tell the dev which PR to merge before you continue.
+- The next sub-issue depends on an earlier one whose PR isn't merged yet. It branches from `main`, which doesn't have that code. Stop after the earlier PR, and tell the dev which PR to merge before you continue.
 
 When you stop, don't skip ahead to other sub-issues. Report what's finished, where you stopped and why, and what you need from the dev.
 
@@ -119,7 +121,7 @@ Report once at the end, with one row per sub-issue:
 |---|---|---|---|---|---|
 | #43 | `user/43-…` | `abc1234` | #57 | 3 Pass · 1 Not browser-checkable | Criterion 4: confirm the email arrives |
 
-Add any deviations from the spec underneath. Then continue with Step 9 as normal. The PR review replaces the dev's sign-off at the end of Step 7, so the dev reviews and merges.
+Add any deviations from the spec underneath. Then continue with Step 9 as normal. The PR review replaces the dev's sign-off at the end of Step 8, so the dev reviews and merges.
 
 ---
 
@@ -152,7 +154,7 @@ Read the overview and every sub-issue body before asking which sub-issue to star
 
 Determine whether the feature has sub-issues from the overview's sub-issue list (Step 1).
 
-**If there are no sub-issues**, the entire feature is implemented on a single branch using the overview issue as the sole implementation guide. Go to Step 2.5, which may stop you: a learning-mode overview has no sub-issues until its design is approved. After that there are no sub-issue branches to set up.
+**If there are no sub-issues**, the entire feature is one branch and one PR into `main`, with the overview issue as the sole implementation guide. Treat the overview as the sub-issue in every step below. Go to Step 2.5, which may stop you: a learning-mode overview has no sub-issues until its design is approved.
 
 **If there are sub-issues**, ask the dev which ones they want implemented in this session:
 
@@ -160,9 +162,9 @@ Determine whether the feature has sub-issues from the overview's sub-issue list 
 
 If the dev picks multiple sub-issues, check the Implementation Order table in the overview issue and flag any dependency conflicts before proceeding.
 
-Each sub-issue gets its own branch. If the dev selects multiple sub-issues, confirm whether they want separate branches per sub-issue or a single branch covering all selected ones.
+Each sub-issue gets its own branch, its own PR into `main` and its own preview. Don't combine several on one branch: they were planned as separate releases.
 
-> **Amendment sub-issues** (titled `... - rev: <scope> (amends #N)`) are implemented exactly like any other sub-issue — own branch, own PR into the feature branch. If a request is to *change* an already-merged spec rather than build an existing sub-issue, that's the **Spec Revision** skill (`sdd:spec-revision`), not this one — load it first to create the amendment, then come back here to build it.
+> **Amendment sub-issues** (titled `... - rev: <scope> (amends #N)`) are implemented exactly like any other sub-issue — own branch, own PR into `main`. If a request is to *change* an already-merged spec rather than build an existing sub-issue, that's the **Spec Revision** skill (`sdd:spec-revision`), not this one — load it first to create the amendment, then come back here to build it.
 
 **Picking a sub-issue that has a twin selects both.** Twins are one unit of work. Don't build one side and leave the other for later. They are built together but never run together: each side is validated on its own, against the contract.
 
@@ -177,23 +179,23 @@ When the selected sub-issue has a twin in another repo, every step below runs **
 | Step | What changes for a pair |
 |---|---|
 | 2.5 Learning gate | Check both twins. Both must pass before either is built. |
-| 3 Feature branch | Create the same feature branch name (`<overview-number>-<overview-slug>`) in both repos, each from its own `main`. The overview lives in only one repo. Its number names the branch in both. |
-| 4 Sub-issue branch | Run `gh issue develop` once per twin, **from that twin's checkout** (`cd <path>` first), with `--repo` set to the twin's repo and `--base` set to that repo's feature branch. |
+| 3 Ready to start | Check both repos: each twin's dependencies are in its own repo's `main`. |
+| 4 Sub-issue branch | Run `gh issue develop` once per twin, **from that twin's checkout** (`cd <path>` first), with `--repo` set to the twin's repo. Each branches from its own repo's `main`. |
 | 5 Recon | Recon both repos. A product-side contract that doesn't match how the consumer actually calls it is a spec-vs-reality discrepancy, so raise it before writing code. |
 | 6 Implement | **Product twin first**, through to its contract: the routes, the regenerated spec file, and the repo's spec check passing. Then copy that spec into the consumer from the product's **local** checkout, regenerate whatever the consumer derives from it, and build the consumer against it. If the consumer exposes a gap in the contract, fix it on the product side, regenerate, and copy again. Hold each side to its own twin's scope: a fix the consumer needs on the product side goes in the product twin only if the product twin calls for it. Otherwise flag it. |
-| 7 Wrap-up | Self-checks and validation run in **each** repo, with its own commands, on its own (below). |
-| 8 PR | One PR per repo, each into its own repo's feature branch. Each PR body links the other PR in full (`owner/repo#n`). The consumer PR names the product commit its copied spec came from. |
-| 9 Merge | Product PR merges first, then the consumer, per the overview's **Release order**. If the product's spec changed after the consumer copied it, re-copy, regenerate and re-validate the consumer before it merges. |
+| 7 Wrap-up | Self-checks run in **each** repo, with its own commands. |
+| 8 PR and validation | One PR per repo, each into its own repo's `main`, each with its own preview and validated on its own (below). Each PR body links the other PR in full (`owner/repo#n`). The consumer PR names the product commit its copied spec came from. |
+| 9 Merge | The dev merges the product PR first, then the consumer, per the overview's **Release order**. If the product's spec changed after the consumer copied it, re-copy, regenerate and re-validate the consumer before it merges. |
 | 10 Cleanup | Close both issues and delete both sub-issue branches, each in its own repo. |
 
 ### Validate each side on its own
 
-The product twin's change exists only on its local branch: no deployed or shared environment has it yet. So each side is validated where it lives, against the contract, and that holds for self-checks, for the dev's handoff, and for Playwright.
+Until the product PR merges, its change exists only on its branch and its own preview. So each side is validated where it lives, against the contract, and that holds for self-checks, for the dev's handoff, and for Playwright.
 
-- **The product twin** is validated through its own API, not through the consumer's UI. Its route or integration tests cover behaviour and access. For a check that needs a real request, call the API directly with the local credentials its `CLAUDE.md` describes (a token or seed script, say). If the product has no way to do that, say so in the handoff rather than starting the consumer to stand in for it.
-- **The consumer twin** is validated against the product twin's spec, copied from the product's local checkout (not `main`, and not a deployed environment, neither of which has the change), and served by the consumer's local mock of that API. Before validating, confirm the mock is serving the new spec with one request to a new or changed operation. A consumer checked against a stale spec proves nothing.
-- **Never point one app at the other to validate it**, and never edit a tracked config file to a localhost URL. Seeing both apps run together is a last look after both merge, in a shared environment: list it in the Step 7 handoff as a manual check tagged with both repos, never as an acceptance criterion.
-- In the Step 7 handoff, give the dev each repo's start and check commands, and tag each criterion row with the repo its twin belongs to.
+- **The product twin** is validated through its own API, not through the consumer's UI. Its route or integration tests cover behaviour and access. For a check that needs a real request, call the API on its preview, or locally with the local credentials its `CLAUDE.md` describes (a token or seed script, say). If the product has no way to do that, say so in the handoff rather than starting the consumer to stand in for it.
+- **The consumer twin** is validated against the product twin's spec, copied from the product's local checkout (not `main`, and not a deployed environment, neither of which has the change), and served by the consumer's local mock of that API. Before validating, confirm the mock is serving the new spec with one request to a new or changed operation. A consumer checked against a stale spec proves nothing. Use the consumer's preview if it can serve that spec. If it can't, validate locally on the mock and say so in the PR.
+- **Never point one app at the other to validate it**, and never edit a tracked config file to a localhost URL. Seeing both apps run together is a last look after both merge, in a shared environment: list it in the Step 8 handoff as a manual check tagged with both repos, never as an acceptance criterion.
+- In the Step 8 handoff, give the dev each repo's preview URL and check commands, and tag each criterion row with the repo its twin belongs to.
 - Stop any server you started, in either repo, at the end.
 
 ---
@@ -235,7 +237,7 @@ Anything else, you stop. On any of these, don't tell the dev what the spec leave
 | No proposal | If the issue has a `**Design proposal by**: Claude` line, offer to write the proposal, then stop for the mentor's review. Otherwise stop. *"#N is a learning-mode spec — the design is yours to make and get approved before I build it. Post a `## Design Proposal` comment on the issue and I'll pick it up from there."* Do not write the proposal for them, and do not work the open decisions through with them: those are the dev's, and making them here is the same failure as making them in the spec. Writing the proposal and then implementing it is skipping the gate with extra steps. |
 | Proposal, no approval — or the newest comment is `## Design Changes Requested` | Stop. Say who needs to review it, and leave the revision to the dev. |
 | Approval older than the newest proposal, or self-approved | Stop, and say which one it is — a revision reopened the gate, or nobody but the author signed off. Self-approval is fine on an issue with a `**Design proposal by**: Claude` line. |
-| Approved, and the proposal has a `### Sub-Issues` section, but those sub-issues don't exist yet | Stop building. Offer to create them from the approved split, following `sdd:spec-planning-learning` → **Programs: pitching the sub-issues**, then return to Step 2. Never build a program on one branch from its overview. |
+| Approved, and the proposal has a `### Sub-Issues` section, but those sub-issues don't exist yet | Stop building. Offer to create them from the approved split, following `sdd:spec-planning-learning` → **Programs: pitching the sub-issues**, then return to Step 2. Never build a program as one PR from its overview. |
 
 ### The AI-implementation field
 
@@ -262,45 +264,27 @@ That pair is your design source of truth for this sub-issue — it stands in for
 
 ---
 
-## Step 3 — Feature Branch Setup
+## Step 3 — Check It Can Start
 
-The feature branch is created at implementation start, not during planning. Its name is derived from the overview issue number and title (from `gh issue view`).
+Every sub-issue branches from `main` and merges to `main`. There is no overview or feature branch. Before branching, check:
 
-**Branch naming**: `<overview-issue-number>-<overview-issue-title-slugified>`
+1. **Everything it depends on is in `main`.** Read its row in Implementation Order. Each dependency's PR must be merged, not just open. If one isn't, stop and say which PR has to merge first. Don't branch from another sub-issue's branch to get around it.
+2. **The spec says how it ships.** Read its **Shipping to main** section (on a learning spec, the approved design). Specs written before that section existed won't have one. Then work it out with the dev before writing code: *"If this merges and nothing after it does, is production fine?"* If the answer is no, the split needs changing first, which is `sdd:spec-revision`.
+3. **No leftover overview branch holds work.** Features started under the older workflow may have one, named `<overview-number>-<slug>` or `overview/<overview-number>-<slug>`:
 
-Example: for overview issue `#40 feat: saved filters`, the feature branch is `40-feat-saved-filters`.
+   ```bash
+   git fetch origin
+   git branch -r --list "origin/<overview-number>-*" "origin/overview/<overview-number>-*"
+   git log --oneline origin/main..<that-branch>
+   ```
 
-Check if the branch already exists:
+   If it has commits `main` doesn't, stop and ask the dev how they want that work to reach `main`. Don't build on it, merge it or delete it yourself.
 
-```bash
-git fetch origin
-git branch -a | grep <feature-branch-name>
-```
-
-If it exists locally or on remote, check it out:
-
-```bash
-git checkout <feature-branch-name>
-```
-
-If it doesn't exist yet, create it from `main`:
-
-```bash
-git fetch origin main
-git checkout -b <feature-branch-name> origin/main
-```
-
-If this produces conflicts, stop:
-
-> "Creating the feature branch from `main` produced conflicts. Please resolve them before we continue — I can't safely branch sub-issues from a conflicted base."
-
-Wait for the dev to confirm before proceeding.
-
-Do not commit or push unless the dev has granted it — see **Git Permissions** above.
+> **An adjustment in `sdd.md` that names or uses overview or feature branches is left over from the older workflow.** This is the one case where the adjustment doesn't win. Follow this step, and tell the dev the line can go.
 
 ---
 
-## Step 4 — Sub-Issue Branch Setup
+## Step 4 — Branch Setup
 
 Before any code is written, set up the sub-issue branch.
 
@@ -314,7 +298,7 @@ If this fails (not installed or not authenticated), tell the dev:
 
 > "`gh` CLI is not installed or not authenticated. You can either:
 > 1. Install it from https://cli.github.com and run `gh auth login` (or type `! gh auth login` in this prompt), then let me know and I'll continue.
-> 2. Or create the branch yourself (`git checkout -b <your-github-username>/<sub-issue-slug> <feature-branch-name>`) and tell me which branch you're on — I'll take it from there."
+> 2. Or create the branch yourself (`git fetch origin && git checkout -b <your-github-username>/<issue-number>-<sub-issue-slug> origin/main`) and tell me which branch you're on — I'll take it from there."
 
 Wait for the dev to resolve this before writing any code.
 
@@ -323,25 +307,23 @@ Wait for the dev to resolve this before writing any code.
 Example: for sub-issue `#43 feat: saved filters - service layer update`, the branch would be:
 `octocat/43-feat-saved-filters-service-layer-update`
 
-**Create the branch from the feature branch, link it to the issue, and switch to it:**
+**Create the branch from `main`, link it to the issue, and switch to it:**
 
 ```bash
 gh issue develop <issue-number> \
   --repo <org>/<repo> \
   --name <branch-name> \
-  --base <feature-branch-name> \
+  --base main \
   --checkout
 ```
 
-This creates the branch from `<feature-branch-name>`, attaches it to the GitHub issue, and checks it out in one step.
+This creates the branch from the latest `main` on GitHub, attaches it to the GitHub issue, and checks it out in one step.
 
-If this produces conflicts, stop and tell the dev:
+If the checkout fails because of local changes, stop and tell the dev:
 
-> "There are conflicts branching from `<feature-branch-name>`. Please resolve them before we continue."
+> "Checking out the new branch conflicts with changes in your working tree. Please resolve them before we continue."
 
 Wait for the dev to confirm before proceeding.
-
-**PR target**: when this sub-issue is complete, the PR should target `<feature-branch-name>` — not `main`.
 
 Do not commit or push unless the dev has granted it — see **Git Permissions** above.
 
@@ -384,6 +366,7 @@ Each sub-issue is self-contained — its body carries the data model slice, serv
 - <backend-compute> handler action names and input/output shapes
 - Auth rules per model/field/mutation
 - Edge case behaviours
+- **Shipping to main**: what must stay out of reach after this merges, and how. Build that part as carefully as the feature
 
 > **Learning-mode specs work differently.** There are no layer sections. The overview carries Requirements, How It Should Work and Constraints, the sub-issue (if there is one) carries its slice and Acceptance Criteria, and the **design** lives in the approved proposal comment you read in Step 2.5. Build from both: the approved design is *how*, the requirements are what it has to satisfy. If the design and a requirement disagree, or the design is silent on something you need, stop and raise it with the dev rather than quietly picking an answer.
 
@@ -435,9 +418,7 @@ Rules:
 
 ## Step 7 — Sub-Issue Wrap-Up
 
-When the implementation for a sub-issue is complete, check what you can check yourself, then hand the rest to the dev.
-
-**By default, you do not drive a browser.** Automated browser validation burns an enormous amount of context for what a dev confirms in seconds on a screen they already have open. Your job at wrap-up is to make their check fast and specific: tell them exactly what to look at and what "right" looks like. The one exception is when the dev okays Playwright. See **Browser validation (dev opt-in)** below.
+When the implementation for a sub-issue is complete, check what you can check yourself, then get it committed. The dev's check comes after the PR is open, on its preview (Step 8).
 
 ### What you verify yourself
 
@@ -446,9 +427,63 @@ Everything that doesn't need eyes on a running app:
 - The project's typecheck, lint, and build pass on the changed code (the commands are in `CLAUDE.md` → **Verification Commands**)
 - Existing tests still pass, the tests you wrote pass, and any test the sub-issue asked for is written and passing
 - Each acceptance criterion has an implementation path you can trace in the code — entry point → data → back out to the user. Broken chain means it isn't done, and you fix it before handing over.
+- **Shipping to main** holds: with only this merged, nothing unfinished is reachable, every new surface has its auth, and migrations work with the version already running
 - Nothing outside the sub-issue's scope was touched
 
 If any of these fail, fix them now. Don't hand a dev a build that doesn't compile.
+
+### Commit and push
+
+**Without a commit grant** (the default): do not commit or push. Tell the dev the checks pass and the work is ready to commit, and wait for them to commit, push and give the okay before Step 8.
+
+**With a commit grant** (see **Git Permissions**): stage only the files this sub-issue touched and commit them. Follow the repo's commit-message convention (check `git log`), reference the issue number, and add no attribution. Push the sub-issue branch only if the grant covers pushing. Tell the dev the commit hash and what went in, then wait for their okay before Step 8.
+
+---
+
+## Step 8 — PR, Preview and Validation
+
+Once the branch is committed and pushed (by the dev, or by you under a grant) and the dev has given the okay, open the PR, then validate on its preview.
+
+### Open the PR
+
+- **Title**: exact title of the GitHub issue being closed
+- **Base**: `main`
+- **Body**: summary bullets, what this changes in production, a test plan checklist, and `Closes #<issue-number>`
+
+```bash
+gh pr create \
+  --repo <org>/<repo> \
+  --base main \
+  --title "<sub-issue-title>" \
+  --body "$(cat <<'EOF'
+## Summary
+- <bullet>
+
+## Live after this merges
+<from the issue's Shipping to main section: what users see, and what stays out of reach>
+
+## Test plan
+- [ ] <step>
+
+Closes #<issue-number>
+EOF
+)"
+```
+
+No attribution line, footer or signature in the body. See **No attribution, ever**.
+
+### Start the preview
+
+Start it the way `sdd.md` → **Preview and release** says (often a label on the PR), wait for the deploy to finish, and share the PR and preview URLs with the dev.
+
+- **The deploy fails:** read its log. If this change caused it, fix it. Otherwise tell the dev. Don't quietly validate somewhere else instead.
+- **That section says there's no preview:** use the stand-in it names.
+- **`sdd.md` has no such section:** say so, suggest `/sdd:sync`, and ask the dev how to validate this one.
+- **Every later push redeploys it.** Check that it's running the latest commit before you or the dev re-check anything.
+
+### Who validates
+
+**By default, you do not drive a browser.** Automated browser validation burns an enormous amount of context for what a dev confirms in seconds. Your job is to make their check fast and specific: tell them exactly what to look at and what "right" looks like. The one exception is when the dev okays Playwright. See **Browser validation (dev opt-in)** below.
 
 ### What you hand to the dev
 
@@ -456,14 +491,16 @@ Acceptance criteria are outcome-level — *"a `<role-a>` can filter the list by 
 
 Write them a validation handoff. One block, structured per criterion, specific enough to follow without re-reading the issue:
 
-> **Sub-issue #43 is implemented and the build is clean. Here's what to check when you get a chance:**
+> **Sub-issue #43 is on its preview and the build is clean. Here's what to check before it merges:**
 >
-> Dev server: `<dev-server-command>` → `<dev-server-url>`
+> PR: #57 · Preview: `<preview-url>` (commit `abc1234`)
 >
 > | # | Criterion | Sign in as | Where | What you should see |
 > |---|-----------|-----------|-------|---------------------|
 > | 1 | A `<role-a>` can filter the invoice list by status | `<role-a>` | `<role-a-route>/invoices` | Status dropdown above the table; picking "In review" leaves only in-review rows, and the count updates |
 > | 2 | A `<role-b>` can't reach another tenant's invoices through the filter | `<role-b>` | same route | Filtering shows only your own org's rows, no matter the status picked |
+>
+> After this merges: filtering is live for everyone. Nothing is hidden.
 >
 > Verified in code, no browser needed: criterion 3 (backfill migration — every existing row now has a status, none null: `db/migrations/0007_status.ts`).
 >
@@ -476,22 +513,24 @@ Rules for the handoff:
 - **Separate out what genuinely doesn't need a browser** — migrations, service methods, schema changes, API contracts. Say you verified those by code and cite where; where a test is what pins it, cite the test rather than the source file. A criterion with a passing test behind it still goes on the dev's list if it's user-visible — the test proves the logic, not the product — but saying the test exists tells them what's already nailed down.
 
   > Verified by test, no browser needed: criterion 4 (a member can't read another org's rows — `tests/service/projects.test.ts:61`).
-- **Don't ask them to check things the spec never asked for.** The criteria are the list.
+- **Include what must not be visible yet.** If the spec keeps something out of reach, give it a row: where to look, and that it isn't there.
+- **Say what the preview can't show** (`sdd.md` lists its limits), and how that part was checked instead.
+- **Otherwise, don't ask them to check things the spec never asked for.** The criteria are the list.
 
 ### Browser validation (dev opt-in)
 
 If the dev explicitly says it's okay ("use Playwright for this", "go ahead and check it in the browser"), you may run the handoff yourself through the Playwright MCP tools instead of handing it over. Don't offer it unprompted. The dev opts in, and asking for a full run counts as opting in.
 
 - **Scope is what the dev said.** This sub-issue, these criteria, this session. It is not standing permission for later sub-issues unless they say so.
-- **The dev server must already be running.** Ask the dev to start it (`<dev-server-command>`), or start it yourself only if they okay that too.
+- **Run it against the preview**, once it's serving the latest commit. If the repo's stand-in is the dev server, ask the dev to start it (`<dev-server-command>`), or start it yourself only if they okay that too. Never validate against production.
 - **Sign in only with test accounts the dev gives you.** Never production credentials, and never write credentials to a file.
 - **Keep it lean.** Prefer accessibility snapshots to screenshots, and take a screenshot only when the criterion is visual. Don't sweep breakpoints or explore beyond the criteria unless asked. Close the browser when you're done.
-- **Report per criterion.** Use the same table as the handoff, with `Pass` / `Fail` and what you actually saw in place of "What you should see". A Playwright pass is evidence, not the dev's sign-off. They still confirm before Completing the Wrap-Up. In full-run mode, the PR review is where they confirm.
+- **Report per criterion.** Use the same table as the handoff, with `Pass` / `Fail` and what you actually saw in place of "What you should see". A Playwright pass is evidence, not the dev's sign-off. They still confirm before **Completing the Wrap-Up**. In full-run mode, the PR review is where they confirm.
 - Failures follow the same 3-round rule below. Read the console and network output from the Playwright session before asking the dev for it.
 
 ### When the dev reports a failure
 
-Fix it, then hand it back with what changed and what to re-check — just that one criterion, not the whole list.
+Fix it, get it committed and pushed (Step 7's rules), wait for the preview to redeploy, then hand it back with what changed and what to re-check — just that one criterion, not the whole list.
 
 If the same criterion comes back failing after **3 fix-and-hand-back rounds**, stop:
 
@@ -505,96 +544,55 @@ Wait for the dev's direction before making further changes.
 
 ### Completing the Wrap-Up
 
-Once the dev confirms the criteria pass:
-
-1. Note any deviations from the spec (even minor ones) and flag them to the dev
-2. If there are follow-on sub-issues in the implementation order, ask: *"Ready to move on to the next sub-issue, or do you want to review this one first?"*
-
-**Without a commit grant** (the default): do not commit or push. Wait for the dev to commit, push and give the okay before proceeding to Step 8.
-
-**With a commit grant** (see **Git Permissions**): stage only the files this sub-issue touched and commit them. Follow the repo's commit-message convention (check `git log`), reference the issue number, and add no attribution. Push the sub-issue branch only if the grant covers pushing. Tell the dev the commit hash and what went in, then wait for their okay before Step 8.
+Once the dev confirms the criteria pass, note any deviations from the spec (even minor ones), flag them to the dev, and add them to the PR body. Then go to Step 9.
 
 ---
 
-## Step 8 — Create the PR
-
-Once the branch is committed and pushed (by the dev, or by you under a grant) and the dev has given the okay:
-
-Create a PR from the sub-issue branch into the feature (overview) branch — **not** `main`.
-
-- **Title**: exact title of the GitHub issue being closed
-- **Base**: `<feature-branch-name>` (the overview issue branch, not `main`)
-- **Body**: standard format — summary bullets and a test plan checklist
-
-```bash
-gh pr create \
-  --repo <org>/<repo> \
-  --base <feature-branch-name> \
-  --title "<sub-issue-title>" \
-  --body "$(cat <<'EOF'
-## Summary
-- <bullet>
-
-## Test plan
-- [ ] <step>
-EOF
-)"
-```
-
-No attribution line, footer or signature in the body. See **No attribution, ever**.
-
-After creating the PR, share the PR URL with the dev.
-
----
-
-## Step 9 — PR Checks Phase
+## Step 9 — Review and Merge
 
 The dev will now review the PR — this may include a security review, code review, or other checks.
 
-**Without a merge grant** (the default), wait for the dev to:
+Wait for the dev to:
 1. Complete any checks they want to run
 2. Press **Merge** on GitHub themselves
 3. Give you the okay to proceed
 
-Do not merge the PR.
-
-**With a merge grant** (see **Git Permissions**), still wait for the dev to finish the checks they said they'd run, then confirm all of the following before merging:
+Do not merge the PR, whatever you've been granted. While you wait, tell the dev about anything that should hold it:
 
 ```bash
 gh pr view <pr-number> --repo <org>/<repo> --json baseRefName,mergeable,reviewDecision,statusCheckRollup
 ```
 
-- The base is `<feature-branch-name>`, not `main`
-- Required checks are green and the PR is mergeable
-- No `Blocking` or `HIGH`+ finding from a review is still open
+- The base isn't `main`
+- A required check is failing, or the PR has conflicts
+- A `Blocking` or `HIGH`+ finding from a review is still open
+- The branch has commits nobody has validated on the preview
 
-Then merge with the method the dev named, or the repo's default if it allows only one. If the repo allows several and the dev hasn't said which, ask.
-
-```bash
-gh pr merge <pr-number> --repo <org>/<repo> --<merge|squash|rebase>
-```
-
-For a squash merge, the commit subject is the PR title, and the body carries no attribution. Never pass `--admin`. Report the merge to the dev, then continue to Step 10.
+**If `main` has moved** and the PR conflicts, or another sub-issue of this feature merged since you branched, merge `main` into the sub-issue branch under Step 7's commit rules, re-run the self-checks, and re-check the affected criteria on the preview. Don't rebase a pushed branch.
 
 ---
 
 ## Step 10 — Post-Merge Cleanup
 
-After the PR is merged (by the dev, who then gives the okay, or by you under a merge grant):
+After the dev has merged the PR and given the okay:
 
-**Close the issue** with a comment linking to the PR:
+**Check the issue closed.** `Closes #<issue-number>` does it on merge. If it's still open, close it:
 
 ```bash
+gh issue view <issue-number> --repo <org>/<repo> --json state --jq .state
 gh issue close <issue-number> \
   --repo <org>/<repo> \
   --comment "Closed by PR #<pr-number>."
 ```
 
-**Delete the sub-issue branch** (remote and local):
+**Delete the sub-issue branch** (remote and local). Skip the remote one if GitHub already deleted it:
 
 ```bash
+git checkout main && git pull --ff-only
 git push origin --delete <branch-name>
 git branch -d <branch-name>
 ```
 
-Do not delete the feature (overview) branch — only the sub-issue branch that was just merged.
+If the PR was squash-merged, `git branch -d` refuses because the commits differ. Confirm the PR shows as merged and that the local branch has nothing unpushed, then use `-D`.
+
+**Say what's next.** If the merge releases to production (`sdd.md` → **Preview and release**), remind the dev to check the release went out. If sub-issues remain, name the ones this merge unblocks and ask: *"Ready to move on to the next one?"* If it was the last, tell the dev the whole feature is in `main` and offer to set the overview's Status to `complete` and close it.

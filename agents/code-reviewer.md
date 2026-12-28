@@ -121,6 +121,17 @@ For each of these, the check is *does an equivalent guard exist somewhere on the
 - A field that stores what the caller sent without normalising, where every reader assumes it's normalised
 - Concurrent writes to the same row with a read-modify-write in between
 
+### Safe in `main` on its own
+This PR merges to `main` by itself, often straight to production, and the sub-issues after it may be weeks away or never land. Review it as if nothing else ships:
+
+- Something unfinished that a user can already reach: a link to a page that doesn't work yet, a control with nothing behind it → `BEHAVIOUR`
+- A surface that's only hidden, with its authorization left for a later PR → `GUARD`
+- A migration that breaks the version still running while it's applied, or after a rollback: a column dropped, renamed or made required that the current code still uses → `DATA`
+- A changed or removed API field, event or stored format that a current caller still depends on → `BEHAVIOUR`
+- A feature flag that defaults to on, or that isn't checked on the server → whichever category the exposure causes
+
+Unused code that a later sub-issue will call is expected here. It isn't a finding or a cleanup.
+
 ### Scale
 Only when the growth is real for this table or endpoint — say which:
 
@@ -161,7 +172,7 @@ Every finding gets one. It is what turns "the reviewer thinks this is wrong" int
 Write it for a person who will follow it once, between other work, without re-reading the finding:
 
 - **Exact, not descriptive.** *"`curl -i localhost:3000/api/projects/<other-org-project-id> -H 'Cookie: <session>'`"* — not *"try fetching a project you don't own."* Give the route, the payload, the command, the query, the button. Mark every value the dev must supply as a `<placeholder>` and say where to get it.
-- **Prefer the check that needs no role switch.** A `curl` against the dev server, a query in the DB console, a node one-liner, or a throwaway test settles a finding in seconds. Signing out and back in as another role costs the dev minutes. When the finding lives below the UI, give the direct check — when it's genuinely a rendering or client-state bug, give the click path.
+- **Prefer the check that needs no role switch.** A `curl` against the preview or dev server, a query in the DB console, a node one-liner, or a throwaway test settles a finding in seconds. Signing out and back in as another role costs the dev minutes. When the finding lives below the UI, give the direct check — when it's genuinely a rendering or client-state bug, give the click path.
 - **Name the state it needs.** A record owned by another org, two rows with the same name, an empty collection, a row that predates the migration. If the dev has to invent the setup, they'll invent one that doesn't trigger the bug and report the finding as false.
 - **Numbered steps, one action each.** Steps get followed; paragraphs get skimmed.
 - **State both outcomes.** What appears if the finding is real, and what appears if the code is actually fine. Both, always — a recipe that only says what to do comes back as a judgement call you then have to interpret.

@@ -35,7 +35,7 @@ ls claude/skills/spec-implementation.md .claude/agents/ 2>/dev/null
 
 ## Step 2 - Learn the project
 
-Read the README, the manifest and lockfiles, the CI workflows and the directory layout. Fill the **Project** and **Roles** values from what you find.
+Read the README, the manifest and lockfiles, the CI workflows and the directory layout. Fill the **Project**, **Roles** and **Preview and release** values from what you find. For the last, read the deploy workflow itself: what starts a preview, what database it gets, and what a push to the default branch does.
 
 Conventions, security context and design system need real reading. On a codebase of any size, dispatch three read-only `general-purpose` agents in one message, one per section, each told to:
 
@@ -82,7 +82,8 @@ Claude runs these to check its own work. Anything visible in a browser is checke
 
 ## Git & Attribution
 
-- Claude does not commit, push or merge unless the dev explicitly grants it, for a stated action and scope. The default is no.
+- Claude does not commit or push unless the dev explicitly grants it, for a stated action and scope. The default is no.
+- Claude never merges. Every PR goes to the default branch, and a person merges it.
 - Commits and PR bodies never carry an AI signature: no `Co-Authored-By: Claude` trailer and no "Generated with Claude Code" line.
 ```
 
@@ -136,6 +137,7 @@ Older installs copied the workflow into `claude/skills/` and `.claude/agents/` a
    | `.claude/agents/security-reviewer.md` → Project-specific context | Security context |
    | `claude/skills/frontend-design.md` → Design System Constraints, and changed breakpoints | Design system |
    | Repo, roles, routes, dev server and companion repos, as filled in across the skills | Project, Roles, Companion repos |
+   | Not in the old toolkit: research it as Step 2 says | Preview and release |
 
 2. **Look for local rules.** Compare each old file with this plugin's version (`${CLAUDE_SKILL_DIR}/../<name>/SKILL.md`, `${CLAUDE_SKILL_DIR}/../../agents/<name>.md`). Some differences are filled-in values, or an older copy of the workflow. Anything else is a rule this team added. Show those to the dev one at a time: it goes into `sdd.md` (under **Workflow adjustments** if it changes how a skill or agent works), into `CLAUDE.md`, it's proposed upstream, or it's dropped. Never drop one silently.
 3. **Write `sdd.md`** (Step 3), then check that paths and claims carried over still hold.
